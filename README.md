@@ -1,65 +1,86 @@
-Halvorsen Tax & Bookkeeping — Website Demo
+# Halvorsen Tax & Bookkeeping — Website Demo
 
-A single-file, multi-page website built for Halvorsen Tax & Bookkeeping, LLC—a fictional Fort Collins, Colorado tax, bookkeeping, payroll, and IRS resolution firm created for demonstration purposes.
+![HTML5](https://img.shields.io/badge/HTML5-Single--File-1F4D3A?style=flat-square) ![CSS3](https://img.shields.io/badge/CSS3-Custom%20Properties-3B5B7A?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-B8733D?style=flat-square) ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-E9DFC9?style=flat-square)
 
-Note: All business details, team members, reviews, phone numbers (555-01xx), and domains (.example) are fictional placeholders.
+A self-contained, multi-page demo website built for **Halvorsen Tax & Bookkeeping, LLC**—a fictional Fort Collins, Colorado tax, bookkeeping, payroll, and IRS resolution firm.
 
-Brand Identity
+> \[!NOTE\] All business details, team members, testimonials, phone numbers (`555-01xx`), and domains (`.example`) are fictional placeholders created for demonstration purposes.
 
-Feel: Calm, trustworthy, and local—"Colorado mountains, not Wall Street."
+---
 
-Logo: Custom SVG mountain-peak outline transitioning into a rising line chart, paired with a HALVORSEN serif wordmark and TAX & BOOKKEEPING small-caps subline.
+## Brand Identity
 
-Color Palette (Light-First 70 / 20 / 10):
+**Look & Feel:** Calm, trustworthy, and local — *"Colorado mountains, not Wall Street."*
 
-Canvas: Crisp Alabaster (#FAF9F6) & Pure White (#FFFFFF)
+### Color Palette (70 / 20 / 10 Light-First)
 
-Surface: Warm Sand (#E9DFC9 / #F7F3EA)
+| Role | Color Name | Hex | Usage |
+| :--- | :--- | :--- | :--- |
+| **Canvas (70%)** | Crisp Alabaster / White | `#FAF9F6` / `#FFFFFF` | Primary backgrounds and whitespace |
+| **Surface (20%)** | Warm Sand | `#E9DFC9` / `#F7F3EA` | Alternating section bands, callouts, borders |
+| **Primary Brand** | Deep Pine Green | `#1F4D3A` | Headings, logo mark, icons, footer |
+| **Secondary Brand** | Slate Blue | `#3B5B7A` | Eyebrows, links, secondary buttons |
+| **Action Accent (10%)** | Accent Copper | `#B8733D` | Primary CTAs, active tabs, chart line |
 
-Primary Brand: Deep Pine Green (#1F4D3A)
+### Typography & Logo
 
-Secondary Brand: Slate Blue (#3B5B7A)
+* **Headings:** `Libre Caslon Display` & `Libre Caslon Text`
+* **Body & UI:** `Source Sans 3` (with `tabular-nums` for dates, phone numbers, and metrics)
+* **Logo:** Custom inline SVG depicting two Front Range mountain peaks transitioning into a rising line chart, paired with a `HALVORSEN` serif wordmark.
 
-Conversion Accent: Accent Copper (#B8733D)
+---
 
-Typography: Libre Caslon Display / Libre Caslon Text for headings, Source Sans 3 (with tabular numerals) for body and UI.
+## Site Architecture
 
-Site Structure
+Built as a single HTML file (`halvorsen_tax_bookkeeping.html`) with lightweight client-side hash routing:
 
-Everything runs cleanly in a single self-contained HTML file (halvorsen_tax_bookkeeping.html) using lightweight hash routing:
+* **Homepage (`#index`)** — Hero with animated mountain-chart ridge, credential proof bar, tabbed 4-service showcase, "Who We Serve" section, 6-point "Why Halvorsen" ledger, client testimonials, team preview, 4-step onboarding timeline + video modal, FAQ accordion, Northern Colorado service area, blog preview, and pre-footer CTA.
+* **Service Pages** — `#bookkeeping`, `#tax-preparation`, `#payroll`, `#irs-tax-resolution`.
+* **About (`#about`)** — Full bios for Ingrid Halvorsen (EA), Marcus Delgado, and Priya Raman, plus credentials and office imagery.
+* **Blog (`#blog`)** — Category filter pills and 3 full launch articles (contractor bookkeeping mistakes, IRS CP2000 notices, Colorado FAMLI).
+* **Contact (`#contact`)** — Exclusive home of `#ghl-calendar`, office address, regular & tax-season hours, and bilingual support note.
+* **Legal** — `#privacy` and `#terms` (including A2P SMS disclosures).
 
-Homepage (#index): Hero with Front Range ridge motif, credential proof bar, tabbed 4-service showcase, "Who We Serve" industry section, 6-point "Why Halvorsen" ledger, client testimonials, team preview, 4-step onboarding timeline + video modal, FAQ accordion, Northern Colorado service area, blog preview, and CTA band.
+---
 
-4 Dedicated Service Pages: #bookkeeping, #tax-preparation, #payroll, and #irs-tax-resolution.
+## Key Features
 
-About Page (#about): Full team bios (Ingrid Halvorsen, EA; Marcus Delgado; Priya Raman), credentials, and office photos.
+* **Tasteful Motion:** Stroke-drawn SVG logo and ridge horizon, scroll-triggered staggered reveals, animated ledger hairline dividers, sliding Copper tab indicator, scroll-drawing timeline, and smooth CSS grid-row FAQ accordions (fully respecting `prefers-reduced-motion`).
+* **Interactive UI:**
+  * Bilingual *"Translate to English / Ver en español"* toggle on the Spanish client testimonial.
+  * Playable 60-second onboarding video walkthrough modal.
+  * Interactive demo booking scheduler on `#contact` ready to be replaced with a live GoHighLevel embed.
+* **Zero Build Step:** Pure HTML, CSS, and vanilla JavaScript with no external frameworks or bundlers required.
 
-Blog & Resources (#blog): Category filters plus 3 full launch articles (contractor bookkeeping mistakes, IRS CP2000 notices, and Colorado FAMLI).
+---
 
-Contact Page (#contact): Exclusive home of the booking calendar (#ghl-calendar), office address, regular and tax-season hours, and bilingual note.
+## Quick Start
 
-Legal Pages: #privacy and #terms (including A2P SMS disclosures).
+1. Clone the repository:
 
-Key Features & Motion
+   ```bash
+   git clone https://github.com/your-username/halvorsen-tax-bookkeeping.git
+   cd halvorsen-tax-bookkeeping
+   ```
+2. Open `halvorsen_tax_bookkeeping.html` directly in your browser (or serve it with any static server / GitHub Pages).
 
-Tasteful Animations: Stroke-drawn logo and mountain ridge, scroll-triggered staggered reveals, animated ledger hairline dividers, sliding Copper tab indicator, scroll-drawing timeline, and smooth grid-row FAQ accordions (all respecting prefers-reduced-motion).
+---
 
-Interactive Elements:
+## Project Structure
 
-Bilingual "Translate to English / Ver en español" toggle on the Spanish client testimonial.
+```text
+.
+├── halvorsen_tax_bookkeeping.html          # Complete single-file multi-page website
+├── halvorsen_brand_website_blueprint.html  # Formatted Brand Identity & Website Blueprint
+└── README.md                               # Project documentation
+```
 
-Playable 60-second onboarding video walkthrough modal.
+---
 
-Interactive demo scheduler on #contact ready to be swapped for a live GoHighLevel embed.
+## Production Launch Checklist
 
-Zero Dependencies: Pure HTML, CSS, and vanilla JavaScript—just open halvorsen_tax_bookkeeping.html in any browser.
-
-Launch Checklist (For Real Deployment)
-
-Replace the demo scheduler inside #ghl-calendar on the Contact page with the live GoHighLevel calendar embed.
-
-Swap Unsplash placeholder images with real headshots, office photos, and job-site photography.
-
-Connect the 60-second onboarding video modal to the hosted video file.
-
-Update placeholder links (Google Reviews, Facebook, LinkedIn, Instagram) and have legal/A2P disclosures reviewed.
+* \[ \] Replace the demo scheduler inside `#ghl-calendar` on `#contact` with the live GoHighLevel embed code.
+* \[ \] Swap placeholder Unsplash images with real team headshots, office photos, and job-site photography.
+* \[ \] Connect the 60-second onboarding video modal to the hosted video file.
+* \[ \] Update social and Google Business Profile URLs.
+* \[ \] Review Privacy Policy, Terms & Conditions, and A2P SMS disclosures prior to launch.
