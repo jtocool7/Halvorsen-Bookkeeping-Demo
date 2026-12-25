@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Halvorsen Tax &amp; Bookkeeping | Fort Collins, CO</title>
+  <meta name="description" content="Bookkeeping, payroll, tax preparation, and IRS tax resolution under one roof for Northern Colorado small businesses. Fort Collins, CO. Se habla español.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F4D3A'/><path d='M9 44L23 19l11 18' fill='none' stroke='%23FAF9F6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M34 37l9-12 5 5 9-14' fill='none' stroke='%23B8733D' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='57' cy='16' r='3.5' fill='%23B8733D'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      /* Palette: 70/20/10 Light-First System */
+      --white: #FFFFFF;
+      --alabaster: #FAF9F6;
+      --sand-tint: #F7F3EA;
+      --sand: #E9DFC9;
+      --sand-border: #DFD3B8;
+      --pine: #1F4D3A;
+      --pine-dark: #16382A;
+      --pine-soft: rgba(31, 77, 58, 0.08);
+      --slate: #3B5B7A;
+      --slate-soft: rgba(59, 91, 122, 0.09);
+      --copper: #B8733D;
+      --copper-hover: #9A5C2C;
+      --copper-soft: rgba(184, 115, 61, 0.12);
+      --ink: #262D2A;
+      --ink-muted: #525E59;
+
+      /* Typography */
+      --font-disp: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+      --font-head: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+      /* Motion & Elevation */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --shadow-sm: 0 2px 10px rgba(31, 77, 58, 0.05);
+      --shadow-md: 0 12px 32px rgba(31, 77, 58, 0.08), 0 2px 6px rgba(31, 77, 58, 0.04);
+      --shadow-lg: 0 20px 48px rgba(31, 77, 58, 0.12), 0 4px 12px rgba(31, 77, 58, 0.05);
+      --shadow-copper: 0 10px 24px rgba(184, 115, 61, 0.28);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: 400 1.0625rem/1.68 var(--font-body);
+      font-variant-numeric: lining-nums tabular-nums;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--slate); text-underline-offset: 3px; transition: color 0.22s var(--ease-out); }
+    a:hover { color: var(--pine); }
+    :focus-visible { outline: 2.5px solid var(--slate); outline-offset: 3px; border-radius: 3px; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      color: var(--pine);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 0.55em;
+      text-wrap: balance;
+    }
+    h1 {
+      font-family: var(--font-disp);
+      font-size: clamp(2.35rem, 4.3vw, 3.55rem);
+      line-height: 1.09;
+      letter-spacing: -0.01em;
+    }
+    h1 em, h2 em {
+      font-family: var(--font-head);
+      font-style: italic;
+      color: var(--copper-hover);
+      font-weight: 400;
+    }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.008em; }
+    h3 { font-size: 1.25rem; line-height: 1.3; }
+    p { margin: 0 0 1.05em; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+    }
+    .skip-link {
+      position: absolute; left: -999px; top: 8px; background: var(--pine); color: var(--white);
+      padding: 10px 16px; border-radius: var(--radius-sm); z-index: 100; text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* ==========================================================================
+       2. LAYOUT, SECTIONS & EDITORIAL TYPOGRAPHY
+       ========================================================================== */
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .narrow { max-width: 820px; }
+    section { padding: 96px 0; position: relative; }
+    .bg-white { background: var(--white); }
+    .bg-alabaster { background: var(--alabaster); }
+    .bg-tint { background: var(--sand-tint); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 0 0 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--copper);
+      display: inline-block;
+    }
+    .center .eyebrow::before { display: none; }
+
+    .lead { font-size: 1.1875rem; line-height: 1.65; color: var(--ink-muted); max-width: 38em; }
+    .micro { font-size: 0.92rem; color: var(--ink-muted); }
+    .center { text-align: center; }
+
+    /* Animated Ledger Hairline Divider */
+    .ledger-rule {
+      height: 1px;
+      background: var(--sand-border);
+      width: 100%;
+      margin: 28px 0 36px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.85s var(--ease-out);
+    }
+    .ledger-rule.in-view { transform: scaleX(1); }
+
+    /* Grid Helpers */
+    .split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+    .split.align-top { align-items: start; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 28px 0 18px; }
+    .btn-row.center { justify-content: center; }
+
+    /* ==========================================================================
+       3. BUTTONS & MICRO-INTERACTIONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--copper);
+      border: 1.5px solid var(--copper);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.03rem;
+      line-height: 1.25;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+                  transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--copper-hover);
+      border-color: var(--copper-hover);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-copper);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn .arrow {
+      display: inline-block;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+    .btn-outline:hover {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(31, 77, 58, 0.18);
+    }
+
+    .btn-slate {
+      background: var(--white);
+      border-color: var(--slate);
+      color: var(--slate);
+    }
+    .btn-slate:hover {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(59, 91, 122, 0.2);
+    }
+
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--slate);
+      text-decoration: none;
+      padding: 4px 0;
+    }
+    .link-arrow .arrow { transition: transform 0.22s var(--ease-out); }
+    .link-arrow:hover { color: var(--pine); }
+    .link-arrow:hover .arrow { transform: translateX(4px); }
+
+    /* ==========================================================================
+       4. UTILITY STRIP & STICKY FROSTED HEADER
+       ========================================================================== */
+    .top-strip {
+      background: var(--sand-tint);
+      border-bottom: 1px solid var(--sand);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding: 7px 20px;
+      text-align: center;
+    }
+    .top-strip .sep { margin: 0 9px; color: var(--sand-border); }
+    .top-strip .bilingual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--pine);
+      font-weight: 600;
+      background: rgba(31, 77, 58, 0.07);
+      padding: 1px 9px;
+      border-radius: 99px;
+      margin-left: 6px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--sand);
+      transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), backdrop-filter 0.3s var(--ease-out);
+    }
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 24px rgba(31, 77, 58, 0.07);
+    }
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pine) 0%, var(--copper) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 82px;
+      max-width: 1240px;
+    }
+
+    /* Custom Brand Logo Lockup */
+    .brand-link { text-decoration: none; display: inline-flex; align-items: center; }
+    .logo { display: inline-flex; align-items: center; gap: 13px; }
+    .logo-mark { width: 54px; height: 37px; flex: none; overflow: visible; }
+    .logo-wm { display: flex; flex-direction: column; line-height: 1.12; }
+    .logo-wm .name {
+      font-family: var(--font-disp);
+      font-size: 1.42rem;
+      letter-spacing: 0.14em;
+      color: var(--pine);
+    }
+    .logo-wm .sub {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-variant: small-caps;
+      letter-spacing: 0.18em;
+      color: var(--slate);
+      font-weight: 600;
+    }
+    .logo.stacked { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .logo.stacked .logo-mark { width: 68px; height: 46px; }
+
+    /* Logo Stroke Draw Animation */
+    .draw-pine {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: drawStroke 1s var(--ease-out) 0.15s forwards;
+    }
+    .draw-copper {
+      stroke-dasharray: 70;
+      stroke-dashoffset: 70;
+      animation: drawStroke 0.9s var(--ease-out) 0.55s forwards;
+    }
+    .draw-dot {
+      opacity: 0;
+      transform-origin: 59px 8px;
+      transform: scale(0.3);
+      animation: popDot 0.45s var(--ease-out) 1.2s forwards;
+    }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+    @keyframes popDot { to { opacity: 1; transform: scale(1); } }
+
+    /* Navigation & Services Dropdown */
+    .main-nav { display: flex; align-items: center; gap: 28px; }
+    .main-nav > a, .nav-drop-btn {
+      position: relative;
+      color: var(--pine);
+      text-decoration: none;
+      font: 600 0.97rem var(--font-body);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 8px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .main-nav > a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 2px;
+      height: 1.5px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .main-nav > a:hover::after, .main-nav > a.active::after { transform: scaleX(1); }
+    .nav-drop-btn .chev { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out); }
+    .nav-drop.open .nav-drop-btn .chev { transform: rotate(180deg); }
+
+    .nav-drop { position: relative; }
+    .nav-drop-menu {
+      position: absolute;
+      left: -20px;
+      top: calc(100% + 10px);
+      width: 330px;
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out), visibility 0.24s;
+      z-index: 50;
+    }
+    .nav-drop.open .nav-drop-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    @media (hover: hover) {
+      .nav-drop:hover .nav-drop-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-drop:hover .nav-drop-btn .chev { transform: rotate(180deg); }
+    }
+    .drop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: background-color 0.2s var(--ease-out);
+    }
+    .drop-item:hover { background: var(--sand-tint); }
+    .drop-item .ic { width: 20px; height: 20px; margin-top: 2px; stroke: var(--copper); }
+    .drop-item strong { display: block; color: var(--pine); font-size: 0.96rem; font-weight: 600; line-height: 1.25; }
+    .drop-item span { display: block; color: var(--ink-muted); font-size: 0.82rem; line-height: 1.35; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 18px; }
+    .header-phone {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--slate);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-phone:hover { color: var(--pine); }
+    .header-actions .btn { padding: 10px 19px; font-size: 0.95rem; }
+
+    .burger {
+      display: none;
+      background: var(--white);
+      border: 1.5px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      color: var(--pine);
+      font: 600 0.95rem var(--font-body);
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    /* Thin Unified 1.5px Lucide-style Icons */
+    .ic {
+      width: 24px; height: 24px; flex: none;
+      fill: none; stroke: var(--pine); stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .ic-sm { width: 18px; height: 18px; }
+
+    /* ==========================================================================
+       5. HERO & EDITORIAL PHOTO FRAMES
+       ========================================================================== */
+    .hero { padding: 68px 0 0; overflow: hidden; }
+    .hero-visual { position: relative; max-width: 440px; width: 100%; justify-self: end; }
+
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: var(--sand-tint);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(31, 77, 58, 0.08);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .photo-frame:hover img { transform: scale(1.035); }
+
+    .hero-frame-wrap {
+      position: relative;
+      padding: 0 0 18px 18px;
+    }
+    .hero-frame-wrap::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      right: 18px;
+      bottom: 0;
+      background: var(--sand);
+      border-radius: var(--radius-md);
+      z-index: 0;
+    }
+    .hero-frame-wrap .photo-frame { position: relative; z-index: 1; aspect-ratio: 4/5; }
+
+    .float-badge {
+      position: absolute;
+      left: -26px;
+      bottom: 42px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--sand-border);
+      border-left: 3.5px solid var(--pine);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-md);
+      line-height: 1.35;
+    }
+    .float-badge strong { display: block; color: var(--pine); font-family: var(--font-head); font-size: 1.02rem; }
+    .float-badge span { display: block; font-size: 0.84rem; color: var(--ink-muted); }
+
+    .float-pill {
+      position: absolute;
+      right: -14px;
+      top: 26px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--sand-border);
+      border-radius: 99px;
+      padding: 8px 15px;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+    .float-pill .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--copper);
+      box-shadow: 0 0 0 4px var(--copper-soft);
+    }
+
+    /* Animated Front Range Ridge Horizon */
+    .hero-ridge-wrap {
+      margin-top: 44px;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .hero-ridge {
+      display: block;
+      width: 100%;
+      height: 108px;
+      will-change: transform;
+    }
+    .ridge-draw-pine {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      animation: drawStroke 1.8s var(--ease-out) 0.25s forwards;
+    }
+    .ridge-draw-copper {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: drawStroke 1.3s var(--ease-out) 0.95s forwards;
+    }
+
+    /* Proof Bar */
+    .proof-bar {
+      background: var(--sand-tint);
+      border-block: 1px solid var(--sand);
+    }
+    .proof-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      padding: 22px 0;
+    }
+    .proof-list li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      line-height: 1.3;
+      color: var(--pine);
+    }
+    .proof-list .ic { stroke: var(--pine); width: 22px; height: 22px; }
+
+    /* ==========================================================================
+       6. ARCHITECTURAL SERVICES WORKSPACE (SLIDING INDICATOR + CROSSFADE)
+       ========================================================================== */
+    .services-shell {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-top: 30px;
+    }
+    .tab-list {
+      position: relative;
+      background: var(--alabaster);
+      border-right: 1px solid var(--sand);
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-indicator {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 0;
+      background: var(--copper);
+      transition: transform 0.35s var(--ease-out), height 0.35s var(--ease-out);
+      z-index: 2;
+    }
+    .tab-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--sand);
+      padding: 24px 22px;
+      font: 400 1.12rem var(--font-head);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+    .tab-btn:last-of-type { border-bottom: 0; }
+    .tab-btn:hover { background: rgba(233, 223, 201, 0.35); color: var(--pine); }
+    .tab-btn[aria-selected="true"] { background: var(--white); color: var(--pine); }
+    .tab-num {
+      font: 700 0.82rem var(--font-body);
+      color: var(--copper);
+      letter-spacing: 0.06em;
+    }
+
+    .tab-panels { padding: 40px 44px; min-height: 380px; }
+    .tab-panel { animation: panelFade 0.38s var(--ease-out) both; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel h3 { font-size: 1.75rem; margin-bottom: 0.35em; }
+    .tab-panel .panel-lead { color: var(--ink-muted); font-size: 1.08rem; margin-bottom: 22px; }
+
+    .check-list li {
+      position: relative;
+      padding: 12px 0 12px 32px;
+      border-bottom: 1px solid var(--sand);
+      color: var(--ink);
+    }
+    .check-list li:last-child { border-bottom: 0; }
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 18px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--copper);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* ==========================================================================
+       7. WHO WE SERVE & WHY HALVORSEN LEDGER
+       ========================================================================== */
+    .quote-pills li {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-left: 3.5px solid var(--copper);
+      border-radius: var(--radius-sm);
+      padding: 13px 20px;
+      margin-bottom: 11px;
+      font: 400 1.12rem var(--font-head);
+      color: var(--pine);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-out);
+    }
+    .quote-pills li:hover { transform: translateX(4px); }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .industry-card {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--pine);
+      line-height: 1.3;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .industry-card:first-child { grid-column: 1 / -1; }
+    .industry-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--copper);
+      box-shadow: var(--shadow-sm);
+    }
+    .industry-card .ic { stroke: var(--copper); width: 21px; height: 21px; }
+
+    .photo-caption-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--pine);
+      font-weight: 500;
+    }
+
+    /* 6-Item Precision Ledger Grid */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
+      margin: 28px 0 38px;
+    }
+    .ledger-item {
+      display: flex;
+      gap: 18px;
+      padding: 26px 0;
+      border-top: 1px solid var(--sand);
+      position: relative;
+    }
+    .ledger-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .ledger-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--copper);
+    }
+    .ledger-item h3 { margin-bottom: 6px; }
+    .ledger-item h3::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--copper);
+      margin-top: 8px;
+      transition: width 0.35s var(--ease-out);
+    }
+    .ledger-item:hover h3::after { width: 56px; }
+    .ledger-item p { color: var(--ink-muted); font-size: 0.98rem; }
+
+    .offer-banner {
+      background: var(--sand);
+      border: 1px solid var(--sand-border);
+      border-left: 5px solid var(--pine);
+      border-radius: var(--radius-md);
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .offer-banner p { margin: 0; max-width: 42em; font-size: 1.05rem; color: var(--ink); }
+    .offer-banner strong { color: var(--pine); }
+
+    /* ==========================================================================
+       8. TESTIMONIALS & TEAM
+       ========================================================================== */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .quote-card {
+      margin: 0;
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+    .quote-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--copper);
+    }
+    .stars { color: var(--copper); letter-spacing: 2px; font-size: 0.92rem; margin-bottom: 12px; }
+    .quote-card blockquote { margin: 0 0 18px; font-size: 1.02rem; line-height: 1.62; color: var(--ink); }
+    .quote-card figcaption { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--sand-tint); line-height: 1.35; }
+    .quote-card figcaption strong { display: block; color: var(--pine); font-size: 0.98rem; }
+    .quote-card figcaption span { display: block; color: var(--ink-muted); font-size: 0.88rem; }
+
+    .translate-btn {
+      align-self: flex-start;
+      margin: -6px 0 16px;
+      background: var(--sand-tint);
+      border: 1px solid var(--sand-border);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font: 600 0.8rem var(--font-body);
+      color: var(--slate);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .translate-btn:hover { background: var(--pine); color: var(--white); border-color: var(--pine); }
+
+    /* Team Section */
+    .founder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+      margin: 28px 0 48px;
+    }
+    .founder-grid .photo-frame { aspect-ratio: 4/5; }
+    .personal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .personal-chips span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--sand-tint);
+      border: 1px solid var(--sand);
+      border-radius: 99px;
+      padding: 4px 12px;
+    }
+
+    .team-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .team-card {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      background: var(--alabaster);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius-md);
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+    }
+    .team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .team-card .photo-frame { aspect-ratio: 4/5; }
+    .role-label { color: var(--slate); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+
+    .members-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--sand);
+    }
+    .member-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--sand-border);
+      background: var(--white);
+      color: var(--pine);
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       9. TIMELINE (DRAWING LINE) & INTERACTIVE 60s VIDEO MODAL
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 32px;
+      counter-reset: step;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 22px;
+      bottom: 28px;
+      width: 2px;
+      background: var(--sand-border);
+    }
+    .timeline::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 22px;
+      bottom: 28px;
+      width: 2px;
+      background: var(--pine);
+      transform-origin: top center;
+      transform: scaleY(0);
+      transition: transform 1.15s var(--ease-out);
+    }
+    .timeline.in-view::after { transform: scaleY(1); }
+
+    .timeline li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 26px 64px;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "0" counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--copper);
+      color: var(--copper-hover);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline h3 { margin-bottom: 4px; font-size: 1.18rem; }
+    .timeline p { color: var(--ink-muted); font-size: 0.98rem; }
+
+    /* Horizontal 4-step timeline for Service Pages */
+    .timeline-horiz {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      list-style: none;
+      padding: 0;
+      margin: 32px 0 0;
+      counter-reset: hstep;
+      position: relative;
+    }
+    .timeline-horiz li {
+      counter-increment: hstep;
+      position: relative;
+      padding-top: 58px;
+    }
+    .timeline-horiz li::before {
+      content: "0" counter(hstep);
+      position: absolute;
+      left: 0; top: 0;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--copper);
+      color: var(--copper-hover);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .timeline-horiz li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 42px; right: -24px; top: 20px;
+      height: 1.5px;
+      background: var(--pine);
+      opacity: 0.35;
+    }
+
+    /* Video Card */
+    .video-card {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .video-trigger {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      border: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      background: var(--pine);
+      display: block;
+    }
+    .video-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.76);
+      transition: transform 0.6s var(--ease-out), filter 0.3s;
+    }
+    .video-trigger:hover img { transform: scale(1.04); filter: brightness(0.68); }
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+      color: var(--white);
+    }
+    .play-ring {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--copper);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 0.25s var(--ease-out), background-color 0.25s;
+    }
+    .play-ring::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .video-trigger:hover .play-ring { transform: scale(1.07); background: var(--copper-hover); }
+    .play-tri {
+      width: 0; height: 0; margin-left: 4px;
+      border-style: solid;
+      border-width: 12px 0 12px 20px;
+      border-color: transparent transparent transparent var(--white);
+    }
+    .video-label {
+      font-weight: 600;
+      font-size: 1rem;
+      background: rgba(31, 77, 58, 0.82);
+      backdrop-filter: blur(6px);
+      padding: 7px 16px;
+      border-radius: 99px;
+    }
+
+    /* Interactive Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 56, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease-out), visibility 0.3s;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: var(--alabaster);
+      border-bottom: 1px solid var(--sand);
+    }
+    .modal-head h3 { margin: 0; font-size: 1.15rem; }
+    .modal-close {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--pine);
+      cursor: pointer;
+    }
+    .modal-body { padding: 26px 24px; }
+    .sim-stage {
+      background: var(--sand-tint);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .sim-chapter-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--copper-hover); margin-bottom: 6px;
+    }
+    .sim-quote {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      color: var(--pine);
+      line-height: 1.45;
+      min-height: 76px;
+    }
+    .sim-progress-track {
+      height: 6px;
+      background: var(--sand);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 16px 0 12px;
+    }
+    .sim-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--copper);
+      transition: width 0.25s linear;
+    }
+    .sim-chapters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .sim-ch-btn {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font: 600 0.8rem var(--font-body);
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+    .sim-ch-btn.active {
+      border-color: var(--copper);
+      background: var(--white);
+      color: var(--pine);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       10. SMOOTH CSS GRID-ROW FAQ ACCORDION
+       ========================================================================== */
+    .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 56px; align-items: start; }
+    .sticky-col { position: sticky; top: 118px; }
+
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-item:first-child { border-top: 1px solid var(--sand); }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 22px 44px 22px 0;
+      position: relative;
+      font: 400 1.15rem var(--font-head);
+      color: var(--pine);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .faq-btn:hover { color: var(--slate); }
+    .faq-icon {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--copper);
+      font-size: 1.55rem;
+      line-height: 1;
+      transition: transform 0.32s var(--ease-out);
+    }
+    .faq-item.open .faq-icon { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-out);
+    }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-body-inner { overflow: hidden; }
+    .faq-body-inner p { padding: 0 0 22px; color: var(--ink-muted); margin: 0; }
+
+    /* ==========================================================================
+       11. SERVICE AREA SPLIT BAR & CITY PILLS + BLOG CARDS
+       ========================================================================== */
+    .split-metric {
+      margin: 26px 0 28px;
+      max-width: 560px;
+    }
+    .split-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .split-labels span:last-child { color: var(--slate); }
+    .split-track {
+      height: 10px;
+      background: var(--sand);
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+    .split-fill-local {
+      width: 0%;
+      background: var(--pine);
+      transition: width 1.1s var(--ease-out);
+    }
+    .split-fill-remote {
+      width: 0%;
+      background: var(--slate);
+      transition: width 1.1s var(--ease-out) 0.15s;
+    }
+    .split-metric.in-view .split-fill-local { width: 60%; }
+    .split-metric.in-view .split-fill-remote { width: 40%; }
+
+    .city-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .city-pills li {
+      border: 1px solid var(--sand-border);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 7px 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s, background-color 0.22s, color 0.22s;
+    }
+    .city-pills li:hover { transform: translateY(-2px); border-color: var(--copper); color: var(--pine); }
+    .city-pills li.hub {
+      background: var(--pine);
+      color: var(--white);
+      border-color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* Editorial Blog Cards */
+    .blog-card {
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-top: 3px solid var(--pine);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-top-color 0.3s;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-top-color: var(--copper);
+    }
+    .blog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .blog-cat { color: var(--copper-hover); }
+    .blog-time { color: var(--ink-muted); font-weight: 600; letter-spacing: 0.04em; }
+    .blog-card h3 { font-size: 1.24rem; margin-bottom: 10px; }
+    .blog-card p { color: var(--ink-muted); font-size: 0.96rem; margin-bottom: 20px; }
+    .blog-card .link-arrow { margin-top: auto; }
+
+    /* Blog Filters */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .filter-btn {
+      border: 1.5px solid var(--sand-border);
+      background: var(--white);
+      color: var(--pine);
+      border-radius: 99px;
+      padding: 7px 18px;
+      font: 600 0.94rem var(--font-body);
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out);
+    }
+    .filter-btn:hover { border-color: var(--pine); }
+    .filter-btn[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--white); }
+
+    /* ==========================================================================
+       12. PRE-FOOTER CTA BAND & DEEP PINE FOOTER
+       ========================================================================== */
+    .cta-band {
+      background: var(--sand);
+      overflow: hidden;
+      padding: 84px 0;
+    }
+    .cta-band .wrap { position: relative; z-index: 2; }
+    .cta-watermark {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 76%;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    footer {
+      background: var(--pine);
+      color: var(--alabaster);
+      padding: 76px 0 32px;
+      font-size: 0.96rem;
+    }
+    footer a { color: var(--alabaster); text-decoration: none; }
+    footer a:hover { color: var(--sand); text-decoration: underline; }
+    footer h3 { color: var(--sand); font-size: 1.06rem; margin-bottom: 14px; }
+    footer .logo-wm .name, footer .logo-wm .sub { color: var(--alabaster); }
+    footer .logo-wm .sub { opacity: 0.85; }
+    .footer-cols { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1.25fr; gap: 38px; }
+    footer li { margin-bottom: 7px; }
+    .hours-list { margin: 0; }
+    .hours-list dt { font-weight: 600; color: var(--sand); margin-top: 8px; font-size: 0.9rem; }
+    .hours-list dt:first-child { margin-top: 0; }
+    .hours-list dd { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      border-top: 1px solid rgba(233, 223, 201, 0.28);
+      padding-top: 22px;
+      margin-top: 44px;
+      font-size: 0.84rem;
+      color: rgba(250, 249, 246, 0.82);
+    }
+
+    /* ==========================================================================
+       13. CONTACT PAGE & INTERACTIVE GHL DEMO SCHEDULER
+       ========================================================================== */
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    #ghl-calendar {
+      background: var(--alabaster);
+      border: 1.5px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sched-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+    .sched-badge {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--pine); background: var(--sand); padding: 4px 10px; border-radius: 99px;
+    }
+    .sched-label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--pine); margin: 18px 0 8px; }
+    .day-grid, .slot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .slot-grid { grid-template-columns: repeat(3, 1fr); }
+    .pick-btn {
+      background: var(--white);
+      border: 1.5px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font: 600 0.88rem var(--font-body);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s var(--ease-out);
+    }
+    .pick-btn:hover { border-color: var(--pine); }
+    .pick-btn.selected { background: var(--pine); border-color: var(--pine); color: var(--white); }
+    .lang-toggle { display: inline-flex; background: var(--white); border: 1.5px solid var(--sand-border); border-radius: 99px; padding: 3px; }
+    .lang-toggle button {
+      border: 0; background: transparent; padding: 6px 14px; border-radius: 99px;
+      font: 600 0.85rem var(--font-body); color: var(--ink-muted); cursor: pointer;
+    }
+    .lang-toggle button.selected { background: var(--copper); color: var(--white); }
+    .sched-input {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--sand-border); border-radius: var(--radius-sm);
+      font: 400 0.98rem var(--font-body); background: var(--white); color: var(--ink);
+    }
+    .sched-input:focus { outline: none; border-color: var(--pine); }
+    .sched-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .sched-confirm {
+      text-align: center;
+      padding: 36px 20px;
+      animation: panelFade 0.4s var(--ease-out);
+    }
+    .confirm-check {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--pine); color: var(--white);
+      display: grid; place-items: center; margin: 0 auto 16px;
+    }
+
+    .info-card {
+      background: var(--sand-tint);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .info-card .hours-list dt { color: var(--pine); }
+    .info-card .hours-list dd { color: var(--ink-muted); }
+
+    .location-card {
+      margin-top: 20px;
+      background: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    /* Supporting Page Styles */
+    .page-head { padding: 72px 0 64px; }
+    .callout-note {
+      background: var(--sand-tint);
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid var(--pine);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .bio-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      padding: 38px 0;
+      border-bottom: 1px solid var(--sand);
+      align-items: center;
+    }
+    .bio-row:last-child { border-bottom: 0; }
+    .bio-row .photo-frame { aspect-ratio: 4/5; }
+    .prose { max-width: 760px; }
+    .prose h2 { font-size: 1.55rem; margin-top: 1.7em; }
+    .prose .callout-note { margin: 36px 0; }
+    .source-line { font-size: 0.9rem; color: var(--ink-muted); border-top: 1px solid var(--sand); padding-top: 14px; margin-top: 28px; }
+
+    /* ==========================================================================
+       14. SCROLL-TRIGGERED REVEALS & PAGE TRANSITIONS
+       ========================================================================== */
+    [data-page] { animation: pageEnter 0.42s var(--ease-out) both; }
+    [data-page][hidden] { display: none !important; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--sand-border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+      z-index: 45;
+      box-shadow: 0 -4px 18px rgba(31, 77, 58, 0.08);
+    }
+    .mobile-bar .btn { flex: 1; padding: 11px 14px; font-size: 0.98rem; }
+
+    /* ==========================================================================
+       15. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .header-phone { display: none; }
+      .burger { display: inline-flex; align-items: center; order: 3; }
+      .header-actions { margin-left: auto; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        left: 0; right: 0; top: 100%;
+        background: var(--white);
+        border-bottom: 1px solid var(--sand-border);
+        padding: 16px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        box-shadow: var(--shadow-lg);
+      }
+      .main-nav.open { display: flex; }
+      .nav-drop { width: 100%; }
+      .nav-drop-menu {
+        position: static;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        background: var(--alabaster);
+        margin-top: 6px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 68px 0; }
+      .split, .faq-grid, .contact-grid, .founder-grid, .services-shell { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .services-shell { gap: 0; }
+      .tab-list { display: grid; grid-template-columns: 1fr 1fr; border-right: 0; border-bottom: 1px solid var(--sand); }
+      .tab-indicator { display: none; }
+      .tab-btn { padding: 16px 14px; font-size: 1rem; border-bottom: 1px solid var(--sand); }
+      .tab-btn[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--copper); }
+      .tab-panels { padding: 28px 22px; }
+      .hero-visual { justify-self: center; }
+      .float-badge { left: -8px; bottom: 20px; }
+      .float-pill { right: 8px; top: 14px; }
+      .proof-list { grid-template-columns: 1fr 1fr; }
+      .card-grid-3, .footer-cols, .timeline-horiz { grid-template-columns: 1fr 1fr; }
+      .ledger-grid, .team-two { grid-template-columns: minmax(0, 1fr); }
+      .sticky-col { position: static; }
+      .offer-banner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .card-grid-3, .footer-cols, .timeline-horiz, .industry-grid, .proof-list, .bio-row, .day-grid, .slot-grid, .sched-row, .sim-chapters {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .day-grid { grid-template-columns: 1fr 1fr; }
+      .slot-grid { grid-template-columns: 1fr 1fr; }
+      .header-actions { display: none; }
+      .burger { margin-left: auto; }
+      .logo-mark { width: 42px; height: 29px; }
+      .logo-wm .name { font-size: 1.12rem; }
+      .logo-wm .sub { font-size: 0.65rem; }
+      .team-card { grid-template-columns: 100px 1fr; padding: 18px; }
+      .timeline-horiz li { padding: 0 0 24px 60px; }
+      .timeline-horiz li:not(:last-child)::after { left: 20px; right: auto; top: 42px; bottom: 0; width: 1.5px; height: auto; }
+      .mobile-bar { display: flex; }
+      footer { padding-bottom: 104px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .ledger-rule, .timeline::after { transform: scale(1) !important; }
+      .draw-pine, .draw-copper, .ridge-draw-pine, .ridge-draw-copper { stroke-dashoffset: 0 !important; }
+      .draw-dot { opacity: 1 !important; transform: scale(1) !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="top-strip">
+    <span>Fort Collins, CO</span>
+    <span class="sep">&middot;</span>
+    <span>In-Person by Appointment &amp; Remote Across Colorado</span>
+    <span class="bilingual-pill" lang="es">Se Habla Español</span>
+  </div>
+
+  <!-- Sticky Frosted Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-bar">
+      <a class="brand-link" href="#index" aria-label="Halvorsen Tax &amp; Bookkeeping — Home">
+        <span class="logo">
+          <svg class="logo-mark" viewBox="0 0 64 44" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw-pine" stroke="#1F4D3A" d="M3 39L20 11l12 20"/>
+            <path class="draw-copper" stroke="#B8733D" d="M32 31l10-13 6 6 11-16"/>
+            <circle class="draw-dot" cx="59" cy="8" r="3.4" fill="#B8733D"/>
+          </svg>
+          <span class="logo-wm">
+            <span class="name">HALVORSEN</span>
+            <span class="sub">Tax &amp; Bookkeeping</span>
+          </span>
+        </span>
+      </a>
+
+      <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <div class="nav-drop" id="servicesDrop">
+          <button class="nav-drop-btn" type="button" aria-expanded="false">
+            Services
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a class="drop-item" href="#bookkeeping" role="menuitem">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <div><strong>Bookkeeping</strong><span>Monthly QBO &amp; Xero close by the 15th, plus cleanups.</span></div>
+            </a>
+            <a class="drop-item" href="#tax-preparation" role="menuitem">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+              <div><strong>Tax Preparation</strong><span>Individual, small business &amp; Colorado state returns.</span></div>
+            </a>
+            <a class="drop-item" href="#payroll" role="menuitem">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div><strong>Payroll</strong><span>Gusto payroll for teams of 1–50 &amp; Colorado FAMLI.</span></div>
+            </a>
+            <a class="drop-item" href="#irs-tax-resolution" role="menuitem">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div><strong>IRS Tax Resolution</strong><span>Direct Enrolled Agent representation for notices &amp; back taxes.</span></div>
+            </a>
+          </div>
+        </div>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+19705550142">(970) 555-0142</a>
+        <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- ======================================================================
+         PAGE 1: HOMEPAGE (#index)
+         ====================================================================== -->
+    <div data-page="index" data-title="Halvorsen Tax &amp; Bookkeeping | Fort Collins, CO">
+
+      <!-- 1. Hero Section -->
+      <section class="bg-alabaster hero">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow reveal">Fort Collins, CO &middot; Enrolled Agent &amp; Bookkeeping</p>
+            <h1 class="reveal" style="--d:80ms">Bookkeeping, Payroll &amp; Taxes <em>Under One Roof</em> for Northern Colorado Small Businesses.</h1>
+            <p class="lead reveal" style="--d:160ms">One dedicated team, one flat monthly fee, and books closed by the 15th—so you can run your business without year-end scrambles or IRS stress.</p>
+            <div class="btn-row reveal" style="--d:230ms">
+              <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a>
+            </div>
+            <p class="micro reveal" style="--d:300ms">Free 20-minute discovery call &middot; New business clients also receive a free review of their last two tax returns for missed deductions.</p>
+          </div>
+
+          <div class="hero-visual reveal" style="--d:180ms">
+            <div class="hero-frame-wrap">
+              <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Ingrid Halvorsen, EA, founder of Halvorsen Tax &amp; Bookkeeping in Fort Collins" onerror="this.style.opacity='0'">
+              </div>
+              <div class="float-pill">
+                <span class="dot" aria-hidden="true"></span>
+                <span>Monthly Close &middot; By the 15th</span>
+              </div>
+              <div class="float-badge">
+                <strong>Ingrid Halvorsen, EA</strong>
+                <span>Founder &middot; Serving Fort Collins Since 2014</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Front Range Mountain-to-Copper-Chart Ridge -->
+        <div class="hero-ridge-wrap">
+          <svg class="hero-ridge" id="heroRidge" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke">
+            <path class="ridge-draw-pine" stroke="#1F4D3A" stroke-opacity="0.42" d="M0 118L72 96l42 9 92-54 34 26 30-14 62 40 74-30 40 12 96-66 48 46 32-18 70 48 58-22 46 16"/>
+            <path class="ridge-draw-copper" stroke="#B8733D" stroke-width="2.4" stroke-opacity="0.82" d="M796 97l70-21 46 10 90-40 52 14 138-54"/>
+            <circle class="draw-dot" cx="1192" cy="6" r="4" fill="#B8733D"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 2. Proof Bar -->
+      <div class="proof-bar">
+        <div class="wrap">
+          <ul class="proof-list">
+            <li class="reveal" style="--d:0ms"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>IRS Enrolled Agent</span></li>
+            <li class="reveal" style="--d:70ms"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>QuickBooks Online ProAdvisor</span></li>
+            <li class="reveal" style="--d:140ms"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg><span>Xero Certified Advisor</span></li>
+            <li class="reveal" style="--d:210ms"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg><span>Books Closed by the 15th</span></li>
+            <li class="reveal" style="--d:280ms"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>English &amp; Español</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Architectural Tabbed Services Showcase -->
+      <section class="bg-white" id="services">
+        <div class="wrap">
+          <p class="eyebrow reveal">Our Services</p>
+          <h2 class="reveal" style="--d:70ms">Four connected services that keep your year calm.</h2>
+          <div class="ledger-rule"></div>
+
+          <div class="services-shell reveal" style="--d:120ms">
+            <div class="tab-list" role="tablist" aria-label="Services" id="serviceTabList">
+              <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+              <button class="tab-btn" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0"><span class="tab-num">01</span>Bookkeeping</button>
+              <button class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>Tax Preparation</button>
+              <button class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>Payroll</button>
+              <button class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tab-num">04</span>IRS Tax Resolution</button>
+            </div>
+
+            <div class="tab-panels">
+              <div class="tab-panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+                <h3>Bookkeeping</h3>
+                <p class="panel-lead">Monthly bookkeeping in QuickBooks Online and Xero, reconciled and delivered by the 15th of every month.</p>
+                <ul class="check-list">
+                  <li>Monthly bookkeeping in QuickBooks Online and Xero</li>
+                  <li>Bank and credit card reconciliations</li>
+                  <li>Monthly profit and loss statement and balance sheet</li>
+                  <li>Judgment-free catch-up and cleanup for books that are months or years behind</li>
+                </ul>
+                <div class="btn-row">
+                  <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                  <a class="link-arrow" href="#bookkeeping">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+                <h3>Tax Preparation</h3>
+                <p class="panel-lead">Individual and small business returns paired with proactive check-ins throughout the year.</p>
+                <ul class="check-list">
+                  <li>Individual returns (Form 1040) for complex households</li>
+                  <li>Small business returns: Schedule C, Form 1065, and Form 1120-S</li>
+                  <li>Colorado state tax returns</li>
+                  <li>Year-round tax planning check-ins so April holds no surprises</li>
+                </ul>
+                <div class="btn-row">
+                  <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                  <a class="link-arrow" href="#tax-preparation">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+                <h3>Payroll</h3>
+                <p class="panel-lead">Reliable, on-time payroll for teams of 1 to 50 through Gusto, with federal and Colorado filings handled.</p>
+                <ul class="check-list">
+                  <li>Full-service payroll for teams of 1–50 through Gusto</li>
+                  <li>Quarterly Form 941 filings</li>
+                  <li>Year-end W-2s and 1099s</li>
+                  <li>Colorado unemployment and Colorado FAMLI compliance filings</li>
+                </ul>
+                <div class="btn-row">
+                  <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                  <a class="link-arrow" href="#payroll">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+                <h3>IRS Tax Resolution</h3>
+                <p class="panel-lead">Direct representation before the IRS by Ingrid Halvorsen, EA—so you never have to face a notice alone.</p>
+                <ul class="check-list">
+                  <li>Help with IRS letters and CP2000 notices</li>
+                  <li>Unfiled back tax returns prepared cleanly</li>
+                  <li>Payment plan setup and negotiations</li>
+                  <li>Penalty relief requests and direct Enrolled Agent representation</li>
+                </ul>
+                <div class="btn-row">
+                  <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                  <a class="link-arrow" href="#irs-tax-resolution">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Who We Serve & Pain-Point Empathy -->
+      <section class="bg-tint">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow reveal">Who We Work With</p>
+            <h2 class="reveal" style="--d:70ms">Built for Owner-Run Businesses Across Northern Colorado.</h2>
+            <p class="reveal" style="--d:130ms">Most new clients reach out in one of three familiar moments—and we meet all of them with calm, zero-judgment clarity:</p>
+            <ul class="quote-pills">
+              <li class="reveal" style="--d:180ms">&ldquo;My books are a year behind.&rdquo;</li>
+              <li class="reveal" style="--d:250ms">&ldquo;I got a letter from the IRS.&rdquo;</li>
+              <li class="reveal" style="--d:320ms">&ldquo;My old accountant retired.&rdquo;</li>
+            </ul>
+            <p class="reveal" style="--d:380ms">Our sweet spot is owner-operated small businesses with <strong>1 to 25 employees</strong> and revenue under roughly <strong>$3M</strong>. We also serve families and individuals with more than a simple W-2 return—such as rental properties, side businesses, or stock sales.</p>
+          </div>
+
+          <div>
+            <ul class="industry-grid">
+              <li class="industry-card reveal" style="--d:100ms"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Contractors &amp; Trades (HVAC, Plumbing, Roofing)</span></li>
+              <li class="industry-card reveal" style="--d:160ms"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg><span>Restaurants &amp; Coffee Shops</span></li>
+              <li class="industry-card reveal" style="--d:220ms"><svg class="ic" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 3 11 3s2 .5 3 .5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg><span>Craft Breweries</span></li>
+              <li class="industry-card reveal" style="--d:280ms"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg><span>Salons</span></li>
+              <li class="industry-card reveal" style="--d:340ms"><svg class="ic" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>Real Estate Agents</span></li>
+            </ul>
+            <div class="photo-frame reveal" style="aspect-ratio: 16/10; --d:380ms;">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Ingrid visiting a Northern Colorado contractor client on a job site" onerror="this.style.opacity='0'">
+              <div class="photo-caption-bar">On-site with local Northern Colorado trades &amp; contractor clients</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Why Halvorsen — Precision Ledger Grid -->
+      <section class="bg-white">
+        <div class="wrap">
+          <p class="eyebrow reveal">Why Halvorsen</p>
+          <h2 class="reveal" style="--d:70ms">Organized Books. Real People. No Surprises.</h2>
+          <div class="ledger-rule"></div>
+
+          <ul class="ledger-grid">
+            <li class="ledger-item reveal" style="--d:0ms">
+              <div class="ledger-meta"><span class="ledger-num">01</span><svg class="ic" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
+              <div><h3>One Flat Monthly Fee</h3><p>Agreed up front after a free discovery call—zero surprise hourly bills for asking a quick question.</p></div>
+            </li>
+            <li class="ledger-item reveal" style="--d:80ms">
+              <div class="ledger-meta"><span class="ledger-num">02</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+              <div><h3>Closed by the 15th</h3><p>Reconciled books and clean profit &amp; loss and balance sheet statements in your hands by the 15th of every month.</p></div>
+            </li>
+            <li class="ledger-item reveal" style="--d:160ms">
+              <div class="ledger-meta"><span class="ledger-num">03</span><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <div><h3>Same Person, Every Month</h3><p>No rotating junior staff. You know exactly who handles your numbers and understands your business.</p></div>
+            </li>
+            <li class="ledger-item reveal" style="--d:240ms">
+              <div class="ledger-meta"><span class="ledger-num">04</span><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+              <div><h3>All Under One Roof</h3><p>Bookkeeping, payroll, and taxes stay connected all year so April is never a last-minute scramble.</p></div>
+            </li>
+            <li class="ledger-item reveal" style="--d:320ms">
+              <div class="ledger-meta"><span class="ledger-num">05</span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+              <div><h3>One-Business-Day Replies</h3><p>Fast, straightforward answers in plain English—including during peak tax season.</p></div>
+            </li>
+            <li class="ledger-item reveal" style="--d:400ms">
+              <div class="ledger-meta"><span class="ledger-num">06</span><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <div><h3>Bilingual Service</h3><p>Full support in both English and Spanish (<span lang="es">Hablamos Español</span>) for you and your family.</p></div>
+            </li>
+          </ul>
+
+          <div class="offer-banner reveal" style="--d:160ms">
+            <p><strong>Switching from another firm?</strong> New business clients receive a <strong>free review of your last two tax returns</strong> to check for missed deductions.</p>
+            <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Client Testimonials -->
+      <section class="bg-alabaster">
+        <div class="wrap">
+          <p class="eyebrow reveal">Client Words</p>
+          <h2 class="reveal" style="--d:70ms">Trusted by Northern Colorado Business Owners.</h2>
+
+          <div class="card-grid-3">
+            <figure class="quote-card reveal" style="--d:0ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;We were 14 months behind on our books when we found Ingrid. She had us caught up in six weeks and found deductions our old preparer missed.&rdquo;</blockquote>
+              <figcaption><strong>Dan R.</strong><span>HVAC Company Owner, Loveland</span></figcaption>
+            </figure>
+
+            <figure class="quote-card reveal" style="--d:75ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;Priya made switching our payroll painless. Our crew didn&rsquo;t miss a single paycheck during the move.&rdquo;</blockquote>
+              <figcaption><strong>Tasha M.</strong><span>Restaurant Owner, Fort Collins</span></figcaption>
+            </figure>
+
+            <figure class="quote-card reveal" style="--d:150ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;I got a scary letter from the IRS and Ingrid handled the whole thing. I never had to call them once.&rdquo;</blockquote>
+              <figcaption><strong>Kevin L.</strong><span>Real Estate Agent, Windsor</span></figcaption>
+            </figure>
+
+            <figure class="quote-card reveal" style="--d:225ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;Marcus explains our numbers in plain English. For the first time I actually understand my P&amp;L.&rdquo;</blockquote>
+              <figcaption><strong>Elena G.</strong><span>Salon Owner, Greeley</span></figcaption>
+            </figure>
+
+            <figure class="quote-card reveal" style="--d:300ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;They answer emails fast, even in April. That alone was worth switching.&rdquo;</blockquote>
+              <figcaption><strong>Josh &amp; Amy P.</strong><span>Brewery Owners, Fort Collins</span></figcaption>
+            </figure>
+
+            <figure class="quote-card reveal" style="--d:375ms">
+              <div class="stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote id="luisQuote" lang="es">&ldquo;Hablar con Marcus en español hizo todo mucho más fácil para mi familia.&rdquo;</blockquote>
+              <button class="translate-btn" id="translateLuisBtn" type="button" aria-pressed="false">Translate to English</button>
+              <figcaption><strong>Luis S.</strong><span>Landscaping Company Owner, Evans</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="btn-row reveal" style="--d:200ms">
+            <a class="btn btn-slate" href="https://g.page/r/halvorsentax-sample/review" target="_blank" rel="noopener">Read Our Google Reviews <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Meet the Team -->
+      <section class="bg-white">
+        <div class="wrap">
+          <p class="eyebrow reveal">Meet the Team</p>
+          <h2 class="reveal" style="--d:70ms">Three people you&rsquo;ll know by name.</h2>
+          <div class="ledger-rule"></div>
+
+          <div class="founder-grid">
+            <div class="photo-frame reveal" style="--d:80ms">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=750&q=80" alt="Ingrid Halvorsen, EA, Owner and Founder" onerror="this.style.opacity='0'">
+            </div>
+            <div class="reveal" style="--d:160ms">
+              <h3>Ingrid Halvorsen, EA &mdash; Owner &amp; Founder</h3>
+              <p>Ingrid grew up in Loveland and studied accounting at Colorado State University. After eight years at a regional CPA firm in Denver, she opened her own practice in Fort Collins in 2014 and earned her IRS Enrolled Agent credential in 2016 so she could represent clients before the IRS directly.</p>
+              <p>She has a soft spot for trades businesses because her father ran a small roofing company and she did his books in high school. Outside the office, you&rsquo;ll find her on the slopes, on the soccer sidelines, or in the garage.</p>
+              <div class="personal-chips">
+                <span>Loveland Pass Skier</span>
+                <span>Youth Soccer Coach</span>
+                <span>Restoring a 1978 Ford Bronco</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-two">
+            <article class="team-card reveal" style="--d:100ms">
+              <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Marcus Delgado, Senior Bookkeeper" onerror="this.style.opacity='0'">
+              </div>
+              <div>
+                <h3>Marcus Delgado</h3>
+                <p class="role-label">Senior Bookkeeper &middot; Joined 2019 &middot; QBO ProAdvisor</p>
+                <p class="micro">Handles monthly bookkeeping and cleanup projects, and works with clients in both English and Spanish.</p>
+              </div>
+            </article>
+
+            <article class="team-card reveal" style="--d:180ms">
+              <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80" alt="Priya Raman, Payroll and Client Services Manager" onerror="this.style.opacity='0'">
+              </div>
+              <div>
+                <h3>Priya Raman</h3>
+                <p class="role-label">Payroll &amp; Client Services Manager &middot; Joined 2021</p>
+                <p class="micro">Runs payroll for all clients through Gusto and is usually the welcoming first person new clients speak with.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="members-strip reveal" style="--d:220ms">
+            <span class="member-pill">Member, National Association of Enrolled Agents</span>
+            <span class="member-pill">Member, Fort Collins Area Chamber of Commerce</span>
+            <a class="link-arrow" href="#about" style="margin-left:auto">Meet Our Full Team <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. How It Works + 60-Second Onboarding Video -->
+      <section class="bg-tint">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow reveal">Getting Started</p>
+            <h2 class="reveal" style="--d:70ms">A clear, calm path from first call to monthly close.</h2>
+
+            <ol class="timeline" id="homeTimeline">
+              <li class="reveal" style="--d:80ms"><h3>Book a Free 20-Minute Call</h3><p>Pick a time on our Contact page to talk through your business, books, or IRS notice.</p></li>
+              <li class="reveal" style="--d:160ms"><h3>Review Your Books &amp; Returns</h3><p>We look at your QuickBooks or Xero file—and review your last two tax returns for missed deductions.</p></li>
+              <li class="reveal" style="--d:240ms"><h3>Get a Clear Plan &amp; Flat Quote</h3><p>You receive a straightforward scope and one flat monthly fee before any work begins.</p></li>
+              <li class="reveal" style="--d:320ms"><h3>Monthly Close by the 15th</h3><p>Ongoing bookkeeping, payroll, and year-round tax readiness with a dedicated team you can reach.</p></li>
+            </ol>
+
+            <a class="btn reveal" style="--d:360ms" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="video-card reveal" style="--d:180ms">
+            <button class="video-trigger" type="button" id="openVideoModal" aria-label="Watch Ingrid's 60-second onboarding walkthrough">
+              <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Ingrid Halvorsen explaining how onboarding works" onerror="this.style.opacity='0'">
+              <div class="video-overlay">
+                <span class="play-ring"><span class="play-tri" aria-hidden="true"></span></span>
+                <span class="video-label">Watch: How Getting Started Works &middot; 60 Seconds</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Common Questions / Smooth FAQ Accordion -->
+      <section class="bg-white" id="faq">
+        <div class="wrap faq-grid">
+          <div class="sticky-col reveal">
+            <p class="eyebrow">Common Questions</p>
+            <h2>Straight answers before you call.</h2>
+            <p class="micro" style="margin-bottom:22px">Still have a question? We reply to emails within one business day—in English or Spanish.</p>
+            <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="faq-list reveal" style="--d:120ms">
+            <div class="faq-item open">
+              <button class="faq-btn" type="button" aria-expanded="true">How much does bookkeeping cost?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>It depends on the number of accounts and transactions. We quote a flat monthly fee after a free call.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">Can you catch up books that are a year or more behind?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>Yes. Catch-up and cleanup for books that are months or years behind is a regular part of our work, and there is never any judgment about how they got there.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">Do I need to be in Fort Collins to work with you?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>No. About 60% of our clients are local to Fort Collins and Northern Colorado, and 40% work with us seamlessly from across Colorado. In-person meetings are available by appointment.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">What is an Enrolled Agent and how is it different from a CPA?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>An Enrolled Agent (EA) is a tax professional licensed directly by the IRS with unlimited rights to represent taxpayers before the IRS. A CPA is licensed by a state board and covers a broader range of accounting work.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">Can you help if I haven&rsquo;t filed taxes in a few years?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>Yes. We prepare unfiled back tax returns cleanly, and Ingrid can represent you directly before the IRS for payment plans and penalty relief requests.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">Which software do you use?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>We work in QuickBooks Online and Xero for monthly bookkeeping, and Gusto for payroll.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-btn" type="button" aria-expanded="false">How do I send you my documents?<span class="faq-icon" aria-hidden="true">+</span></button>
+              <div class="faq-body"><div class="faq-body-inner"><p>Through a simple, secure digital upload portal. We send you a direct link and a clear checklist of what we need—never email sensitive tax or bank documents.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Northern Colorado Service Area -->
+      <section class="bg-alabaster">
+        <div class="wrap">
+          <p class="eyebrow reveal">Service Area</p>
+          <h2 class="reveal" style="--d:70ms">Serving Fort Collins, Northern Colorado &amp; Remote Clients Statewide.</h2>
+          <p class="lead reveal" style="--d:130ms">Visit our Fort Collins office by appointment, or work with us effortlessly from anywhere in Colorado.</p>
+
+          <div class="split-metric reveal" id="splitMetric" style="--d:180ms">
+            <div class="split-labels">
+              <span>60% Local &middot; Fort Collins &amp; Northern Colorado</span>
+              <span>40% Remote Across Colorado</span>
+            </div>
+            <div class="split-track">
+              <div class="split-fill-local"></div>
+              <div class="split-fill-remote"></div>
+            </div>
+          </div>
+
+          <ul class="city-pills reveal" style="--d:240ms">
+            <li class="hub">Fort Collins</li>
+            <li>Loveland</li><li>Windsor</li><li>Greeley</li><li>Wellington</li><li>Timnath</li>
+            <li>Berthoud</li><li>Johnstown</li><li>Estes Park</li><li>Longmont</li><li>Evans</li>
+            <li>Severance</li><li>Milliken</li><li>Eaton</li><li>Mead</li><li>Firestone</li>
+            <li>Frederick</li><li>Laporte</li><li>Bellvue</li><li>Ault</li><li>Lyons</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11. Insights & Resources -->
+      <section class="bg-white">
+        <div class="wrap">
+          <p class="eyebrow reveal">Insights &amp; Resources</p>
+          <h2 class="reveal" style="--d:70ms">Plain-English guides for Colorado owners.</h2>
+
+          <div class="card-grid-3">
+            <article class="blog-card reveal" style="--d:60ms">
+              <div class="blog-meta"><span class="blog-cat">Bookkeeping</span><span class="blog-time">4 min read</span></div>
+              <h3>5 Bookkeeping Mistakes Contractors Make</h3>
+              <p>Most contractor books go wrong in the same few places—from job costing to customer deposits. Here is how to fix them.</p>
+              <a class="link-arrow" href="#contractor-bookkeeping-mistakes">Read Article <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+
+            <article class="blog-card reveal" style="--d:140ms">
+              <div class="blog-meta"><span class="blog-cat">IRS Resolution</span><span class="blog-time">5 min read</span></div>
+              <h3>What to Do When You Get an IRS CP2000 Notice</h3>
+              <p>A CP2000 proposes changes when third-party forms don&rsquo;t match your return. It is not a final bill, and you get a say.</p>
+              <a class="link-arrow" href="#irs-cp2000-notice">Read Article <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+
+            <article class="blog-card reveal" style="--d:220ms">
+              <div class="blog-meta"><span class="blog-cat">Colorado Payroll</span><span class="blog-time">4 min read</span></div>
+              <h3>Colorado FAMLI: What Small Employers Need to Know</h3>
+              <p>Even with a small crew, you have Colorado FAMLI responsibilities. Here is what changes on January 1, 2027.</p>
+              <a class="link-arrow" href="#colorado-famli-small-employers">Read Article <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Footer CTA Band -->
+      <section class="cta-band">
+        <svg class="cta-watermark" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke">
+          <path stroke="#1F4D3A" d="M0 118L72 96l42 9 92-54 34 26 30-14 62 40 74-30 40 12 96-66 48 46 32-18 70 48 58-22 46 16"/>
+          <path stroke="#B8733D" stroke-width="2.4" d="M796 97l70-21 46 10 90-40 52 14 138-54"/>
+        </svg>
+        <div class="wrap center reveal">
+          <p class="eyebrow">Free 20-Minute Discovery Call</p>
+          <h2>Ready for Clean Books and Calm Tax Seasons?</h2>
+          <p class="lead" style="margin:0 auto">Schedule your free 20-minute discovery call—or reach out in English or Spanish.</p>
+          <div class="btn-row center">
+            <a class="btn" href="#contact">Book a Free Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SERVICE PAGES (#bookkeeping, #tax-preparation, #payroll, #irs-tax-resolution)
+         ====================================================================== -->
+    <div data-page="bookkeeping" data-title="Bookkeeping in Fort Collins, CO | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">Bookkeeping &middot; Fort Collins, CO</p>
+          <h1>Monthly Bookkeeping <em>Closed by the 15th.</em></h1>
+          <p class="lead">Clean, reconciled books in QuickBooks Online and Xero, plus judgment-free catch-up and cleanup for books that have fallen behind.</p>
+          <div class="btn-row">
+            <a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a>
+            <a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow">Deliverables</p>
+            <h2>What&rsquo;s included</h2>
+            <ul class="check-list">
+              <li>Monthly bookkeeping in QuickBooks Online and Xero</li>
+              <li>Bank and credit card reconciliations</li>
+              <li>Monthly profit &amp; loss statement and balance sheet</li>
+              <li>Catch-up and cleanup for books that are months or years behind</li>
+            </ul>
+          </div>
+          <aside class="callout-note">
+            <h3>Who It&rsquo;s For</h3>
+            <p>Owner-run Northern Colorado businesses that want accurate numbers every month—and anyone whose books are behind. Zero judgment about how they got there.</p>
+            <p class="micro">In-person by appointment in Fort Collins &amp; remote across Colorado. <span lang="es">Hablamos Español.</span></p>
+          </aside>
+        </div>
+      </section>
+      <section class="bg-tint">
+        <div class="wrap">
+          <p class="eyebrow">Workflow</p>
+          <h2>Four steps, start to finish</h2>
+          <ol class="timeline-horiz">
+            <li><h3>Review Your File</h3><p>We look at your QuickBooks Online or Xero file to see where things stand.</p></li>
+            <li><h3>Flat Monthly Quote</h3><p>You receive a clear scope and one flat monthly fee before work begins.</p></li>
+            <li><h3>Catch Up &amp; Clean Up</h3><p>Behind? We reconcile past months first so your starting point is rock solid.</p></li>
+            <li><h3>Close by the 15th</h3><p>Reconciled books and financial statements reach you every month.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap narrow">
+          <p class="eyebrow">Questions</p>
+          <h2>Bookkeeping FAQs</h2>
+          <div class="faq-list">
+            <div class="faq-item open"><button class="faq-btn" type="button" aria-expanded="true">How much does bookkeeping cost?<span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner"><p>It depends on the number of accounts and transactions. We quote a flat monthly fee after a free call.</p></div></div></div>
+            <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false">Who will work on my books each month?<span class="faq-icon">+</span></button><div class="faq-body"><div class="faq-body-inner"><p>The same dedicated person handles your books every month—no rotating staff.</p></div></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="cta-band"><div class="wrap center"><h2>Ready for Clean Books by the 15th?</h2><div class="btn-row center"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div></div></section>
+    </div>
+
+    <div data-page="tax-preparation" data-title="Tax Preparation in Fort Collins, CO | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">Tax Preparation &middot; Fort Collins, CO</p>
+          <h1>Calm, Proactive <em>Tax Preparation.</em></h1>
+          <p class="lead">Individual returns, small business filings, Colorado state returns, and year-round tax planning check-ins.</p>
+          <div class="btn-row"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a><a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a></div>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow">Deliverables</p>
+            <h2>What&rsquo;s included</h2>
+            <ul class="check-list">
+              <li>Individual returns (Form 1040)</li>
+              <li>Small business returns: Schedule C, Form 1065, and Form 1120-S</li>
+              <li>Colorado state tax returns</li>
+              <li>Year-round tax planning check-ins</li>
+            </ul>
+          </div>
+          <aside class="callout-note">
+            <h3>Who It&rsquo;s For</h3>
+            <p>Small business owners, plus individuals and families with more than a simple W-2 return (rental properties, side businesses, or stock sales).</p>
+            <p class="micro">New business clients receive a free review of their last two tax returns for missed deductions.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="bg-tint">
+        <div class="wrap">
+          <p class="eyebrow">Workflow</p>
+          <h2>Four steps, start to finish</h2>
+          <ol class="timeline-horiz">
+            <li><h3>Discovery Call</h3><p>We talk through your business, household, and what needs to be filed.</p></li>
+            <li><h3>Secure Upload</h3><p>Upload your forms through our simple, encrypted client link.</p></li>
+            <li><h3>Plain-English Review</h3><p>We prepare your return and walk through every key number with you.</p></li>
+            <li><h3>Year-Round Check-Ins</h3><p>We stay in touch during the year so next April holds no surprises.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="cta-band"><div class="wrap center"><h2>Want a Free Review of Your Last Two Business Returns?</h2><div class="btn-row center"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div></div></section>
+    </div>
+
+    <div data-page="payroll" data-title="Payroll in Fort Collins, CO | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">Payroll &middot; Fort Collins, CO</p>
+          <h1>On-Time Payroll for <em>Colorado Teams.</em></h1>
+          <p class="lead">Full-service payroll for teams of 1 to 50 through Gusto, including quarterly 941s, W-2s, 1099s, and Colorado FAMLI.</p>
+          <div class="btn-row"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a><a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a></div>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow">Deliverables</p>
+            <h2>What&rsquo;s included</h2>
+            <ul class="check-list">
+              <li>Payroll for teams of 1 to 50 through Gusto</li>
+              <li>Quarterly Form 941 filings</li>
+              <li>Year-end W-2s and 1099s</li>
+              <li>Colorado unemployment and FAMLI filings</li>
+            </ul>
+          </div>
+          <aside class="callout-note">
+            <h3>Who It&rsquo;s For</h3>
+            <p>Contractors, restaurants, breweries, salons, and owner-run businesses that need paychecks and Colorado filings handled accurately every single cycle.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="bg-tint">
+        <div class="wrap">
+          <p class="eyebrow">Workflow</p>
+          <h2>Four steps, start to finish</h2>
+          <ol class="timeline-horiz">
+            <li><h3>Gather Details</h3><p>We review your team roster, pay schedule, and prior filings.</p></li>
+            <li><h3>Seamless Gusto Setup</h3><p>Priya manages the transition so your crew never misses a paycheck.</p></li>
+            <li><h3>Scheduled Runs</h3><p>Payroll runs cleanly on your schedule and syncs with your books.</p></li>
+            <li><h3>Filings Handled</h3><p>Quarterly 941s, FAMLI, and year-end W-2s/1099s are filed on time.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="cta-band"><div class="wrap center"><h2>Ready for Painless Payroll?</h2><div class="btn-row center"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div></div></section>
+    </div>
+
+    <div data-page="irs-tax-resolution" data-title="IRS Tax Resolution in Fort Collins, CO | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">IRS Tax Resolution &middot; Fort Collins, CO</p>
+          <h1>Direct <em>Enrolled Agent</em> Representation.</h1>
+          <p class="lead">Calm, experienced help with IRS letters, unfiled back returns, payment plans, and penalty relief requests.</p>
+          <div class="btn-row"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a><a class="btn btn-outline" href="tel:+19705550142">Call (970) 555-0142</a></div>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow">Deliverables</p>
+            <h2>What&rsquo;s included</h2>
+            <ul class="check-list">
+              <li>Help with IRS letters and CP2000 notices</li>
+              <li>Unfiled back tax returns</li>
+              <li>Payment plans and installment agreements</li>
+              <li>Penalty relief requests</li>
+              <li>Direct representation before the IRS by Ingrid Halvorsen, EA</li>
+            </ul>
+          </div>
+          <aside class="callout-note">
+            <h3>Who It&rsquo;s For</h3>
+            <p>Anyone holding an IRS letter they don&rsquo;t understand, behind on past filings, or needing a realistic plan to resolve a tax balance without calling the IRS alone.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="bg-tint">
+        <div class="wrap">
+          <p class="eyebrow">Workflow</p>
+          <h2>Four steps, start to finish</h2>
+          <ol class="timeline-horiz">
+            <li><h3>Share the Notice</h3><p>Upload your IRS letter securely and note the response deadline.</p></li>
+            <li><h3>Verify the Numbers</h3><p>We compare IRS records against your actual returns and documentation.</p></li>
+            <li><h3>Choose Your Path</h3><p>Ingrid explains your options clearly in plain English.</p></li>
+            <li><h3>We Handle the IRS</h3><p>With your authorization, Ingrid communicates with the IRS directly.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="cta-band"><div class="wrap center"><h2>Got an IRS Letter? Don&rsquo;t Face It Alone.</h2><div class="btn-row center"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div></div></section>
+    </div>
+
+    <!-- ======================================================================
+         ABOUT PAGE (#about)
+         ====================================================================== -->
+    <div data-page="about" data-title="About Us | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">About Us</p>
+          <h1>A Fort Collins practice rooted in <em>Northern Colorado.</em></h1>
+          <p class="lead">Organized, friendly, straightforward, and local since 2014. <span lang="es">Se habla español.</span></p>
+          <div class="photo-frame" style="aspect-ratio:21/9; margin-top:32px;">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80" alt="Halvorsen Tax &amp; Bookkeeping team collaborating in the Fort Collins office" onerror="this.style.opacity='0'">
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white">
+        <div class="wrap">
+          <article class="bio-row">
+            <div class="photo-frame"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80" alt="Ingrid Halvorsen, EA" onerror="this.style.opacity='0'"></div>
+            <div>
+              <h2>Ingrid Halvorsen, EA</h2>
+              <p class="role-label">Owner &amp; Founder &middot; Practice Opened 2014</p>
+              <p>Ingrid grew up in Loveland and studied accounting at Colorado State University. She spent eight years at a regional CPA firm in Denver before opening her own practice in Fort Collins in 2014, and became an IRS Enrolled Agent in 2016 so she could represent clients before the IRS directly. She enjoys working with trades businesses because her father ran a small roofing company and she did his books in high school. Outside work she skis at Loveland Pass, coaches her daughter&rsquo;s soccer team, and is slowly restoring a 1978 Ford Bronco.</p>
+            </div>
+          </article>
+          <article class="bio-row">
+            <div class="photo-frame"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" alt="Marcus Delgado" onerror="this.style.opacity='0'"></div>
+            <div>
+              <h2>Marcus Delgado</h2>
+              <p class="role-label">Senior Bookkeeper &middot; Joined 2019 &middot; QBO ProAdvisor</p>
+              <p>Marcus handles most monthly bookkeeping and catch-up/cleanup projects. He is fluent in Spanish and English and is known for explaining financial statements in clear, plain English.</p>
+            </div>
+          </article>
+          <article class="bio-row">
+            <div class="photo-frame"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=700&q=80" alt="Priya Raman" onerror="this.style.opacity='0'"></div>
+            <div>
+              <h2>Priya Raman</h2>
+              <p class="role-label">Payroll &amp; Client Services Manager &middot; Joined 2021</p>
+              <p>Priya runs payroll for all clients through Gusto and is usually the first welcoming voice new clients connect with when they reach out to our office.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-tint">
+        <div class="wrap split align-top">
+          <div>
+            <p class="eyebrow">Credentials &amp; Office</p>
+            <h2>Credentials &amp; Memberships</h2>
+            <ul class="check-list">
+              <li>IRS Enrolled Agent &mdash; Ingrid Halvorsen</li>
+              <li>QuickBooks Online ProAdvisor &mdash; Ingrid Halvorsen &amp; Marcus Delgado</li>
+              <li>Xero Certified Advisor &mdash; Ingrid Halvorsen</li>
+              <li>Member, National Association of Enrolled Agents (NAEA)</li>
+              <li>Member, Fort Collins Area Chamber of Commerce</li>
+            </ul>
+          </div>
+          <div class="team-two" style="gap:16px">
+            <div class="photo-frame" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Fort Collins office conference room" onerror="this.style.opacity='0'"><div class="photo-caption-bar">Fort Collins Conference Room</div></div>
+            <div class="photo-frame" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="418 Larkspur Lane office exterior" onerror="this.style.opacity='0'"><div class="photo-caption-bar">418 Larkspur Lane, Suite 200</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="cta-band"><div class="wrap center"><h2>Ready to Meet the Team?</h2><div class="btn-row center"><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div></div></section>
+    </div>
+
+    <!-- ======================================================================
+         BLOG INDEX (#blog) & 3 FULL ARTICLES
+         ====================================================================== -->
+    <div data-page="blog" data-title="Blog &amp; Resources | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">Blog &amp; Resources</p>
+          <h1>Plain-English guides for <em>Colorado owners.</em></h1>
+          <div class="filter-row" role="group" aria-label="Filter blog articles">
+            <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="Bookkeeping" aria-pressed="false">Bookkeeping</button>
+            <button class="filter-btn" type="button" data-filter="Taxes" aria-pressed="false">Taxes</button>
+            <button class="filter-btn" type="button" data-filter="Payroll" aria-pressed="false">Payroll</button>
+            <button class="filter-btn" type="button" data-filter="IRS Help" aria-pressed="false">IRS Help</button>
+          </div>
+        </div>
+      </section>
+      <section class="bg-white">
+        <div class="wrap">
+          <div class="card-grid-3" id="blogGrid">
+            <article class="blog-card" data-cat="Bookkeeping">
+              <div class="blog-meta"><span class="blog-cat">Bookkeeping</span><span class="blog-time">4 min read</span></div>
+              <h3>5 Bookkeeping Mistakes Contractors Make</h3>
+              <p>Most contractor books go wrong in the same few places. Here is what to look for and how to fix it.</p>
+              <a class="link-arrow" href="#contractor-bookkeeping-mistakes">Read Article <span class="arrow">&rarr;</span></a>
+            </article>
+            <article class="blog-card" data-cat="IRS Help">
+              <div class="blog-meta"><span class="blog-cat">IRS Help</span><span class="blog-time">5 min read</span></div>
+              <h3>What to Do When You Get an IRS CP2000 Notice</h3>
+              <p>A CP2000 means the IRS has information that doesn&rsquo;t match your return. It proposes changes, and you get a say.</p>
+              <a class="link-arrow" href="#irs-cp2000-notice">Read Article <span class="arrow">&rarr;</span></a>
+            </article>
+            <article class="blog-card" data-cat="Payroll">
+              <div class="blog-meta"><span class="blog-cat">Payroll</span><span class="blog-time">4 min read</span></div>
+              <h3>Colorado FAMLI: What Small Employers Need to Know</h3>
+              <p>Even with a handful of employees, you have FAMLI duties. The rate changes on January 1, 2027.</p>
+              <a class="link-arrow" href="#colorado-famli-small-employers">Read Article <span class="arrow">&rarr;</span></a>
+            </article>
+          </div>
+          <p class="micro" id="blogEmpty" hidden style="margin-top:24px">No articles in this category yet. Select <strong>All</strong> to view our published guides.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-page="contractor-bookkeeping-mistakes" data-title="5 Bookkeeping Mistakes Contractors Make | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <article class="wrap prose">
+          <p class="eyebrow">Bookkeeping</p>
+          <h1>5 Bookkeeping Mistakes Contractors Make</h1>
+          <p class="lead">Most contractor books go wrong in the same few places. Here is what to look for and how to fix it.</p>
+          <h2>1. Mixing business and personal spending</h2>
+          <p>A fuel stop on a personal card or groceries on the business card has to be untangled later. Keep a dedicated business checking account and card, and record owner draws cleanly as draws.</p>
+          <h2>2. Not tracking costs by job</h2>
+          <p>A profitable year on paper can hide specific jobs that lost money. Tag materials, labor, and subcontractor bills to each job so you know which work is worth bidding again.</p>
+          <h2>3. Booking customer deposits as income too early</h2>
+          <p>Depending on your accounting method, a customer deposit may need to sit on the balance sheet as a liability until the work is completed.</p>
+          <h2>4. Waiting until January to collect W-9s</h2>
+          <p>Collect a signed W-9 from every subcontractor before issuing their first payment. Chasing paperwork in January slows down your 1099 filings.</p>
+          <h2>5. Skipping monthly reconciliations</h2>
+          <p>When bank and credit card accounts aren&rsquo;t matched every month, duplicates and missing entries pile up. Closing by the 15th keeps every issue small and easy to fix.</p>
+          <div class="callout-note"><h3>Want a second set of eyes on your books?</h3><p>Start with a free 20-minute discovery call.</p><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div>
+          <p><a class="link-arrow" href="#blog">&larr; Back to all articles</a></p>
+        </article>
+      </section>
+    </div>
+
+    <div data-page="irs-cp2000-notice" data-title="What to Do When You Get an IRS CP2000 Notice | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <article class="wrap prose">
+          <p class="eyebrow">IRS Help</p>
+          <h1>What to Do When You Get an IRS CP2000 Notice</h1>
+          <p class="lead">A CP2000 means the IRS has information that doesn&rsquo;t match your return. It shows proposed changes—not a final bill.</p>
+          <h2>Check the response date first</h2>
+          <p>You generally have 30 days from the date printed on the notice to respond. If you need more time to gather records, call the number on the notice before the deadline.</p>
+          <h2>Compare it line by line with your records</h2>
+          <p>Third-party forms can be incomplete. A stock sale, for example, may be reported without your cost basis, making the proposed tax look much larger than it actually is.</p>
+          <h2>Respond whether you agree or disagree</h2>
+          <p>Sign and return the response form if you agree. If you disagree, send the response form with a concise explanation and supporting copies—do not file an amended return in place of responding.</p>
+          <p class="source-line">Source: IRS Tax Topic 652. General information only, not formal tax advice for your specific notice.</p>
+          <div class="callout-note"><h3>Holding an IRS notice right now?</h3><p>Ingrid Halvorsen, EA can review it with you on a free 20-minute call.</p><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div>
+          <p><a class="link-arrow" href="#blog">&larr; Back to all articles</a></p>
+        </article>
+      </section>
+    </div>
+
+    <div data-page="colorado-famli-small-employers" data-title="Colorado FAMLI: What Small Employers Need to Know | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <article class="wrap prose">
+          <p class="eyebrow">Colorado Payroll</p>
+          <h1>Colorado FAMLI: What Small Employers Need to Know</h1>
+          <p class="lead">Even with a small crew, you have Colorado FAMLI responsibilities. Here is what changes on January 1, 2027.</p>
+          <h2>The updated 2027 rate</h2>
+          <p>The total FAMLI premium adjusts from 0.88% of wages in 2026 to 0.86% starting January 1, 2027. Employees pay no more than half (0.43% in 2027). Be sure your payroll settings are updated before your first 2027 run.</p>
+          <h2>Employers with fewer than 10 employees</h2>
+          <p>You do not owe the employer share, but you still must register, withhold the employee share, and remit quarterly reports to the FAMLI Division.</p>
+          <h2>Employers with 10 or more employees</h2>
+          <p>You owe both the employer share and employee withholdings. Review headcount rules at the start of each calendar year and keep your workplace FAMLI notice up to date.</p>
+          <p class="source-line">Source: Colorado FAMLI Division, Small Business Corner. Current as of December 2026.</p>
+          <div class="callout-note"><h3>Want payroll and FAMLI handled for you?</h3><p>Priya runs payroll for Northern Colorado teams of 1–50 through Gusto.</p><a class="btn" href="#contact">Book a Free Call <span class="arrow">&rarr;</span></a></div>
+          <p><a class="link-arrow" href="#blog">&larr; Back to all articles</a></p>
+        </article>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         CONTACT PAGE (#contact — EXCLUSIVE HOME OF #ghl-calendar)
+         ====================================================================== -->
+    <div data-page="contact" data-title="Contact &amp; Book a Free Call | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap">
+          <p class="eyebrow">Contact &amp; Booking</p>
+          <h1>Book Your Free <em>20-Minute Discovery Call.</em></h1>
+          <p class="lead">Tell us about your business, your books, or your IRS notice. <span lang="es">Se habla español.</span></p>
+        </div>
+      </section>
+
+      <section class="bg-white">
+        <div class="wrap contact-grid">
+          <!-- GHL CALENDAR: replace everything inside #ghl-calendar with the live GoHighLevel embed for "Free 20-Minute Discovery Call" -->
+          <div id="ghl-calendar">
+            <div id="schedFormWrap">
+              <div class="sched-head">
+                <div>
+                  <h2 style="font-size:1.55rem; margin-bottom:4px">Free 20-Minute Discovery Call</h2>
+                  <p class="micro">Interactive demo scheduler &middot; Mountain Time (MT)</p>
+                </div>
+                <span class="sched-badge">20 Min &middot; Free</span>
+              </div>
+
+              <span class="sched-label">1. Preferred Language</span>
+              <div class="lang-toggle" id="langToggle">
+                <button type="button" class="selected" data-lang="English">English</button>
+                <button type="button" data-lang="Español">Español</button>
+              </div>
+
+              <span class="sched-label">2. Select a Day</span>
+              <div class="day-grid" id="dayGrid">
+                <button type="button" class="pick-btn selected" data-day="Mon, Dec 28">Mon<br>Dec 28</button>
+                <button type="button" class="pick-btn" data-day="Tue, Dec 29">Tue<br>Dec 29</button>
+                <button type="button" class="pick-btn" data-day="Wed, Dec 30">Wed<br>Dec 30</button>
+                <button type="button" class="pick-btn" data-day="Thu, Dec 31">Thu<br>Dec 31</button>
+              </div>
+
+              <span class="sched-label">3. Select a Time (MT)</span>
+              <div class="slot-grid" id="slotGrid">
+                <button type="button" class="pick-btn selected" data-slot="9:00 AM">9:00 AM</button>
+                <button type="button" class="pick-btn" data-slot="10:30 AM">10:30 AM</button>
+                <button type="button" class="pick-btn" data-slot="1:00 PM">1:00 PM</button>
+                <button type="button" class="pick-btn" data-slot="2:30 PM">2:30 PM</button>
+                <button type="button" class="pick-btn" data-slot="3:30 PM">3:30 PM</button>
+                <button type="button" class="pick-btn" data-slot="4:15 PM">4:15 PM</button>
+              </div>
+
+              <form id="demoBookingForm" style="margin-top:16px">
+                <span class="sched-label">4. Your Details</span>
+                <div class="sched-row">
+                  <input class="sched-input" type="text" id="bkName" placeholder="Your name" required>
+                  <input class="sched-input" type="email" id="bkEmail" placeholder="Email address" required>
+                </div>
+                <div style="margin-top:12px">
+                  <select class="sched-input" id="bkNeed" aria-label="Main need">
+                    <option value="Monthly Bookkeeping / Cleanup">Main need: Monthly Bookkeeping / Cleanup</option>
+                    <option value="Tax Preparation">Main need: Tax Preparation</option>
+                    <option value="Payroll (Gusto / FAMLI)">Main need: Payroll (Gusto / FAMLI)</option>
+                    <option value="IRS Notice / Back Taxes">Main need: IRS Notice / Back Taxes</option>
+                  </select>
+                </div>
+                <button class="btn" type="submit" style="width:100%; margin-top:18px">Confirm Free 20-Minute Call <span class="arrow">&rarr;</span></button>
+              </form>
+            </div>
+
+            <div class="sched-confirm" id="schedConfirm" hidden>
+              <div class="confirm-check"><svg class="ic" style="stroke:#fff" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <h3>You&rsquo;re on the calendar!</h3>
+              <p id="confirmSummary" class="micro" style="margin:10px auto 22px; max-width:30em"></p>
+              <button class="btn btn-outline" type="button" id="resetBookingBtn">Pick Another Time</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="info-card">
+              <h2 style="font-size:1.45rem">Visit &amp; Contact</h2>
+              <p><strong>418 Larkspur Lane, Suite 200</strong><br>Fort Collins, CO 80525<br><span class="micro">In-person meetings by appointment.</span></p>
+              <p><a href="tel:+19705550142" style="font-weight:600">(970) 555-0142</a><br><a href="mailto:hello@halvorsentax.example">hello@halvorsentax.example</a></p>
+              <dl class="hours-list">
+                <dt>Monday &ndash; Thursday</dt><dd>8:30am &ndash; 5:00pm</dd>
+                <dt>Friday</dt><dd>8:30am &ndash; 1:00pm</dd>
+                <dt>Tax Season (Feb 1 &ndash; Apr 15)</dt><dd>Mon&ndash;Fri until 7:00pm &middot; Sat 9:00am &ndash; 1:00pm</dd>
+                <dt>Sunday</dt><dd>Closed</dd>
+              </dl>
+            </div>
+
+            <div class="location-card">
+              <svg class="ic" style="stroke:var(--copper)" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong style="color:var(--pine); display:block">Fort Collins &amp; Statewide Colorado</strong>
+                <span class="micro">Conveniently located off Larkspur Lane in Fort Collins, serving 20+ Northern Colorado communities and remote clients statewide. <span lang="es">Se habla español.</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         LEGAL PAGES (#privacy, #terms)
+         ====================================================================== -->
+    <div data-page="privacy" data-title="Privacy Policy | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap prose">
+          <h1>Privacy Policy</h1>
+          <p class="micro">Last updated December 25, 2026. Demo legal text for fictional sample build.</p>
+          <h2>Information We Collect</h2>
+          <p>Contact details you share when booking a call (name, email, phone number) and financial documents provided for accounting services.</p>
+          <h2>SMS Messaging &amp; A2P Disclosure</h2>
+          <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> Text messaging opt-in data and consent are never shared with third parties. If you opt in, Halvorsen Tax &amp; Bookkeeping, LLC may send SMS messages regarding appointments and document requests. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help. Carriers are not liable for delayed or undelivered messages.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-page="terms" data-title="Terms &amp; Conditions | Halvorsen Tax &amp; Bookkeeping" hidden>
+      <section class="bg-alabaster page-head">
+        <div class="wrap prose">
+          <h1>Terms &amp; Conditions</h1>
+          <p class="micro">Last updated December 25, 2026. Demo legal text for fictional sample build.</p>
+          <h2>General Information</h2>
+          <p>Content on this website is for general informational purposes and does not constitute formal tax, legal, or accounting advice. Booking a discovery call does not establish a client relationship until a written engagement letter is signed.</p>
+          <h2>SMS Messaging</h2>
+          <p>By opting in to SMS updates from Halvorsen Tax &amp; Bookkeeping, LLC, you agree to receive appointment and account reminders. Consent is not a condition of service. Reply STOP to opt out or HELP for assistance, or call (970) 555-0142.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Deep Pine Green Footer -->
+  <footer>
+    <div class="wrap footer-cols">
+      <div>
+        <span class="logo stacked">
+          <svg class="logo-mark" viewBox="0 0 64 44" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#FAF9F6" d="M3 39L20 11l12 20"/>
+            <path stroke="#B8733D" d="M32 31l10-13 6 6 11-16"/>
+            <circle cx="59" cy="8" r="3.4" fill="#B8733D"/>
+          </svg>
+          <span class="logo-wm">
+            <span class="name">HALVORSEN</span>
+            <span class="sub">Tax &amp; Bookkeeping</span>
+          </span>
+        </span>
+        <p style="margin-top:16px">Halvorsen Tax &amp; Bookkeeping, LLC<br><span lang="es" style="color:var(--sand)">Hablamos Español</span></p>
+        <ul>
+          <li><a href="https://facebook.com/halvorsentax.sample" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://linkedin.com/company/halvorsentax-sample" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com/halvorsentax.sample" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://g.page/r/halvorsentax-sample/review" target="_blank" rel="noopener">Google Business Profile</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Services &amp; Links</h3>
+        <ul>
+          <li><a href="#bookkeeping">Bookkeeping</a></li>
+          <li><a href="#tax-preparation">Tax Preparation</a></li>
+          <li><a href="#payroll">Payroll</a></li>
+          <li><a href="#irs-tax-resolution">IRS Tax Resolution</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#blog">Blog &amp; Resources</a></li>
+          <li><a href="#contact">Contact &amp; Booking</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Visit &amp; Contact</h3>
+        <p>418 Larkspur Lane, Suite 200<br>Fort Collins, CO 80525<br><span style="opacity:.8">In-person by appointment</span></p>
+        <p><a href="tel:+19705550142">(970) 555-0142</a><br><a href="mailto:hello@halvorsentax.example">hello@halvorsentax.example</a></p>
+      </div>
+
+      <div>
+        <h3>Office Hours</h3>
+        <dl class="hours-list">
+          <dt>Monday &ndash; Thursday</dt><dd>8:30am &ndash; 5:00pm</dd>
+          <dt>Friday</dt><dd>8:30am &ndash; 1:00pm</dd>
+          <dt>Tax Season (Feb 1 &ndash; Apr 15)</dt><dd>Mon&ndash;Fri until 7:00pm &middot; Sat 9:00am &ndash; 1:00pm</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap footer-legal">
+      <span>&copy; 2026 Halvorsen Tax &amp; Bookkeeping, LLC</span>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <span>Demo build: fictional business using reserved .example and 555-01xx details.</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bar">
+    <a class="btn" href="#contact">Book a Free Call</a>
+    <a class="btn btn-outline" href="tel:+19705550142">Call</a>
+  </div>
+
+  <!-- Interactive 60-Second Onboarding Video Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="videoModalTitle">Ingrid Halvorsen, EA &mdash; How Getting Started Works (60s)</h3>
+        <button class="modal-close" type="button" id="closeVideoModal" aria-label="Close video walkthrough">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sim-stage">
+          <div class="sim-chapter-tag" id="simTag">0:00 &ndash; 0:15 &middot; Chapter 1 of 4</div>
+          <div class="sim-quote" id="simQuote">&ldquo;Hi, I&rsquo;m Ingrid. First, we start with a relaxed 20-minute call—no sales pitch, just a plain-English look at where your books or taxes stand.&rdquo;</div>
+          <div class="sim-progress-track"><div class="sim-progress-fill" id="simFill"></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+            <button class="btn btn-outline" type="button" id="simPlayToggle" style="padding:7px 16px; font-size:0.88rem">Pause</button>
+            <a class="btn" href="#contact" id="modalBookBtn" style="padding:8px 18px; font-size:0.9rem">Book a Free Call <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="sim-chapters" id="simChapters">
+          <button type="button" class="sim-ch-btn active" data-ch="0">01. 20-Min Call</button>
+          <button type="button" class="sim-ch-btn" data-ch="1">02. File Review</button>
+          <button type="button" class="sim-ch-btn" data-ch="2">03. Flat Quote</button>
+          <button type="button" class="sim-ch-btn" data-ch="3">04. Monthly Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. STICKY HEADER FROST + SCROLL PROGRESS + SUBTLE RIDGE PARALLAX
+         ---------------------------------------------------------------------- */
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('scrollProgress');
+      const heroRidge = document.getElementById('heroRidge');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        const y = window.scrollY || 0;
+        header.classList.toggle('scrolled', y > 24);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+        if (heroRidge && !prefersReduced && y < 700) {
+          heroRidge.style.transform = `translateY(${y * 0.08}px)`;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ----------------------------------------------------------------------
+         2. SCROLL-TRIGGERED STAGGERED REVEAL OBSERVER
+         ---------------------------------------------------------------------- */
+      let revealObserver = null;
+      function initReveals(scope) {
+        if (revealObserver) revealObserver.disconnect();
+        const targets = scope.querySelectorAll('.reveal, .ledger-rule, .timeline, .split-metric');
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          targets.forEach(el => el.classList.add('in-view'));
+          return;
+        }
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+        targets.forEach(el => {
+          el.classList.remove('in-view');
+          revealObserver.observe(el);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. ARCHITECTURAL SERVICES TABS (SLIDING COPPER INDICATOR)
+         ---------------------------------------------------------------------- */
+      const tabList = document.getElementById('serviceTabList');
+      const tabIndicator = document.getElementById('tabIndicator');
+      const tabs = tabList ? Array.from(tabList.querySelectorAll('[role="tab"]')) : [];
+
+      function moveIndicator(activeTab) {
+        if (!tabIndicator || !activeTab) return;
+        tabIndicator.style.transform = `translateY(${activeTab.offsetTop}px)`;
+        tabIndicator.style.height = `${activeTab.offsetHeight}px`;
+      }
+
+      function selectTab(targetTab) {
+        tabs.forEach(tab => {
+          const isSelected = tab === targetTab;
+          tab.setAttribute('aria-selected', isSelected);
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !isSelected;
+        });
+        moveIndicator(targetTab);
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          const idx = tabs.indexOf(tab);
+          const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (dir) {
+            e.preventDefault();
+            const next = tabs[(idx + dir + tabs.length) % tabs.length];
+            selectTab(next);
+            next.focus();
+          }
+        });
+      });
+      window.addEventListener('resize', () => {
+        const active = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+        if (active) moveIndicator(active);
+      });
+      if (tabs[0]) setTimeout(() => moveIndicator(tabs[0]), 60);
+
+      /* ----------------------------------------------------------------------
+         4. SMOOTH FAQ ACCORDION (GRID-ROW ANIMATION)
+         ---------------------------------------------------------------------- */
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-btn');
+        if (!btn) return;
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. LUIS S. TESTIMONIAL BILINGUAL TOGGLE
+         ---------------------------------------------------------------------- */
+      const translateBtn = document.getElementById('translateLuisBtn');
+      const luisQuote = document.getElementById('luisQuote');
+      if (translateBtn && luisQuote) {
+        translateBtn.addEventListener('click', () => {
+          const showingEn = translateBtn.getAttribute('aria-pressed') === 'true';
+          if (showingEn) {
+            luisQuote.textContent = '“Hablar con Marcus en español hizo todo mucho más fácil para mi familia.”';
+            luisQuote.setAttribute('lang', 'es');
+            translateBtn.textContent = 'Translate to English';
+            translateBtn.setAttribute('aria-pressed', 'false');
+          } else {
+            luisQuote.textContent = '“Speaking with Marcus in Spanish made everything much easier for my family.”';
+            luisQuote.setAttribute('lang', 'en');
+            translateBtn.textContent = 'Ver en español';
+            translateBtn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. INTERACTIVE 60-SECOND ONBOARDING VIDEO MODAL
+         ---------------------------------------------------------------------- */
+      const videoModal = document.getElementById('videoModal');
+      const openVideoBtn = document.getElementById('openVideoModal');
+      const closeVideoBtn = document.getElementById('closeVideoModal');
+      const simTag = document.getElementById('simTag');
+      const simQuote = document.getElementById('simQuote');
+      const simFill = document.getElementById('simFill');
+      const simPlayToggle = document.getElementById('simPlayToggle');
+      const simChBtns = Array.from(document.querySelectorAll('.sim-ch-btn'));
+
+      const chapters = [
+        { tag: '0:00 – 0:15 · Chapter 1 of 4', text: '“Hi, I’m Ingrid. First, we start with a relaxed 20-minute call—no sales pitch, just a plain-English look at where your books or taxes stand.”' },
+        { tag: '0:15 – 0:30 · Chapter 2 of 4', text: '“Next, we review your QuickBooks or Xero file and look over your last two business tax returns for free to spot any missed deductions.”' },
+        { tag: '0:30 – 0:45 · Chapter 3 of 4', text: '“Before any work starts, you get a straightforward plan and one flat monthly fee—so you never worry about surprise hourly bills.”' },
+        { tag: '0:45 – 1:00 · Chapter 4 of 4', text: '“Once we kick off, the same person handles your books every month, and you get reconciled statements by the 15th. We’d love to meet you.”' }
+      ];
+      let simTimer = null, simProgress = 0, simPlaying = false;
+
+      function renderSimChapter(idx) {
+        const ch = chapters[idx];
+        simTag.textContent = ch.tag;
+        simQuote.textContent = ch.text;
+        simChBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      }
+
+      function startSim() {
+        simPlaying = true;
+        simPlayToggle.textContent = 'Pause';
+        clearInterval(simTimer);
+        simTimer = setInterval(() => {
+          simProgress = (simProgress + 1.25) % 100;
+          simFill.style.width = simProgress + '%';
+          renderSimChapter(Math.min(3, Math.floor(simProgress / 25)));
+        }, 200);
+      }
+
+      function stopSim() {
+        simPlaying = false;
+        simPlayToggle.textContent = 'Play';
+        clearInterval(simTimer);
+      }
+
+      if (openVideoBtn) {
+        openVideoBtn.addEventListener('click', () => {
+          videoModal.classList.add('open');
+          simProgress = 0;
+          renderSimChapter(0);
+          startSim();
+        });
+      }
+      function closeModal() {
+        videoModal.classList.remove('open');
+        stopSim();
+      }
+      if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeModal);
+      if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeModal(); });
+      document.getElementById('modalBookBtn')?.addEventListener('click', closeModal);
+      simPlayToggle?.addEventListener('click', () => simPlaying ? stopSim() : startSim());
+      simChBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.ch);
+          simProgress = idx * 25 + 1;
+          simFill.style.width = simProgress + '%';
+          renderSimChapter(idx);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. BLOG CATEGORY FILTERS
+         ---------------------------------------------------------------------- */
+      const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
+      const blogCards = Array.from(document.querySelectorAll('#blogGrid [data-cat]'));
+      const blogEmpty = document.getElementById('blogEmpty');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn));
+          let visible = 0;
+          blogCards.forEach(card => {
+            const show = cat === 'All' || card.dataset.cat === cat;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          if (blogEmpty) blogEmpty.hidden = visible > 0;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. CONTACT PAGE INTERACTIVE DEMO SCHEDULER
+         ---------------------------------------------------------------------- */
+      let chosenLang = 'English', chosenDay = 'Mon, Dec 28', chosenSlot = '9:00 AM';
+      document.getElementById('langToggle')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        chosenLang = b.dataset.lang;
+        e.currentTarget.querySelectorAll('button').forEach(x => x.classList.toggle('selected', x === b));
+      });
+      document.getElementById('dayGrid')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        chosenDay = b.dataset.day;
+        e.currentTarget.querySelectorAll('button').forEach(x => x.classList.toggle('selected', x === b));
+      });
+      document.getElementById('slotGrid')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        chosenSlot = b.dataset.slot;
+        e.currentTarget.querySelectorAll('button').forEach(x => x.classList.toggle('selected', x === b));
+      });
+      document.getElementById('demoBookingForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('bkName').value.trim() || 'there';
+        const need = document.getElementById('bkNeed').value;
+        document.getElementById('confirmSummary').textContent =
+          `Thanks, ${name}! Your free 20-minute discovery call (${chosenLang}) is reserved for ${chosenDay} at ${chosenSlot} MT regarding ${need}.`;
+        document.getElementById('schedFormWrap').hidden = true;
+        document.getElementById('schedConfirm').hidden = false;
+      });
+      document.getElementById('resetBookingBtn')?.addEventListener('click', () => {
+        document.getElementById('schedConfirm').hidden = true;
+        document.getElementById('schedFormWrap').hidden = false;
+      });
+
+      /* ----------------------------------------------------------------------
+         9. MOBILE MENU, DROPDOWN & SPA HASH ROUTER
+         ---------------------------------------------------------------------- */
+      const mainNav = document.getElementById('mainNav');
+      const burgerBtn = document.getElementById('burgerBtn');
+      const servicesDrop = document.getElementById('servicesDrop');
+
+      burgerBtn?.addEventListener('click', () => {
+        const open = mainNav.classList.toggle('open');
+        burgerBtn.setAttribute('aria-expanded', open);
+      });
+      servicesDrop?.querySelector('.nav-drop-btn')?.addEventListener('click', (e) => {
+        const open = servicesDrop.classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', (e) => {
+        if (servicesDrop && !servicesDrop.contains(e.target)) {
+          servicesDrop.classList.remove('open');
+          servicesDrop.querySelector('.nav-drop-btn')?.setAttribute('aria-expanded', 'false');
+        }
+        if (e.target.closest('#mainNav a')) {
+          mainNav.classList.remove('open');
+          burgerBtn?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          mainNav.classList.remove('open');
+          servicesDrop?.classList.remove('open');
+        }
+      });
+
+      function route() {
+        const raw = location.hash.slice(1);
+        if (raw === 'main') return;
+        let page = raw || 'index';
+        let anchor = null;
+        if (raw === 'faq' || raw === 'services') { page = 'index'; anchor = raw; }
+        let targetEl = document.querySelector(`[data-page="${page}"]`);
+        if (!targetEl) { page = 'index'; targetEl = document.querySelector('[data-page="index"]'); }
+
+        document.querySelectorAll('[data-page]').forEach(p => { p.hidden = p !== targetEl; });
+        document.title = targetEl.dataset.title || 'Halvorsen Tax & Bookkeeping';
+
+        // Update active nav state
+        document.querySelectorAll('#mainNav > a').forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + page);
+        });
+
+        // Re-initialize reveals and tab indicator on page change
+        initReveals(targetEl);
+        if (page === 'index' && tabs[0]) {
+          const active = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
+          setTimeout(() => moveIndicator(active), 50);
+        }
+
+        if (anchor) {
+          document.getElementById(anchor)?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        onScroll();
+      }
+
+      window.addEventListener('hashchange', route);
+      window.addEventListener('load', route);
+      route();
+    })();
+  </script>
+</body>
+</html>
